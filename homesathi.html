@@ -1,1 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HomeSathi – India's Smart Rental Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1A56DB;
+  --primary-dark:#1344B8;
+  --primary-soft:#EEF2FF;
+  --primary-mid:#6388F5;
+  --accent:#F97316;
+  --accent-soft:#FFF4EC;
+  --success:#059669;
+  --success-soft:#ECFDF5;
+  --dark:#111827;
+  --mid:#374151;
+  --muted:#6B7280;
+  --light:#9CA3AF;
+  --bg:#F3F4F6;
+  --bg2:#F9FAFB;
+  --white:#FFFFFF;
+  --border:#E5E7EB;
+  --border2:#D1D5DB;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 1px 8px rgba(17,24,39,0.07),0 2px 4px rgba(17,24,39,0.04);
+  --shadow-md:0 4px 20px rgba(17,24,39,0.1),0 2px 8px rgba(17,24,39,0.06);
+  --shadow-lg:0 8px 40px rgba(26,86,219,0.12),0 4px 16px rgba(17,24,39,0.08);
+}
 
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ── */
+header{background:var(--white);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(17,24,39,0.05)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),#5B8DF8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(26,86,219,0.3)}
+.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--dark)}
+.logo-tag{font-size:9px;color:var(--muted);font-weight:500;letter-spacing:.3px}
+.header-right{display:flex;gap:8px;align-items:center}
+.notify-btn{width:34px;height:34px;background:var(--bg);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;position:relative;transition:all .2s}
+.notify-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#EF4444;border-radius:50%;border:1.5px solid white}
+.login-btn{background:var(--primary);color:white;border:none;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;letter-spacing:.2px}
+.login-btn:hover{background:var(--primary-dark);box-shadow:0 2px 8px rgba(26,86,219,0.3)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(150deg,#0F172A 0%,#1E3A5F 50%,#1A56DB22 100%);padding:24px 16px 20px;color:white;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(26,86,219,.25) 0%,transparent 70%);pointer-events:none}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:5px 12px;font-size:11px;font-weight:600;color:#93C5FD;margin-bottom:14px;backdrop-filter:blur(4px)}
+.pulse{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#60A5FA,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:12.5px;color:#94A3B8;margin-bottom:20px;line-height:1.55}
+
+/* ── SEARCH CARD ── */
+.search-card{background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-md);margin-bottom:18px}
+.search-label-row{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.ai-pill{background:var(--primary-soft);color:var(--primary);font-size:10px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.3px}
+.search-hint{font-size:11px;color:var(--muted)}
+.search-field{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--dark);outline:none;transition:border .2s;background:var(--bg2)}
+.search-field:focus{border-color:var(--primary);background:white}
+.search-field::placeholder{color:var(--light)}
+.search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
+.search-select{border:1.5px solid var(--border);border-radius:9px;padding:9px 10px;font-size:12px;font-family:'Inter',sans-serif;color:var(--mid);background:var(--bg2);outline:none;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none}
+.search-select:focus{border-color:var(--primary)}
+.search-btn{background:var(--primary);color:white;border:none;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;font-family:'Inter',sans-serif}
+.search-btn:hover{background:var(--primary-dark);box-shadow:0 2px 8px rgba(26,86,219,.3)}
+.loc-btn{display:flex;align-items:center;gap:5px;background:var(--success-soft);border:none;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:600;color:var(--success);cursor:pointer;margin-top:7px;width:100%;justify-content:center;transition:all .2s;font-family:'Inter',sans-serif}
+.loc-btn:hover{background:#D1FAE5}
+#locStatus{display:none;font-size:11px;color:var(--success);margin-top:5px;font-weight:500}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{text-align:center;padding:2px 0}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:white;line-height:1}
+.stat-lbl{font-size:9px;color:#94A3B8;margin-top:2px;font-weight:500}
+
+/* ── TYPE CHIPS ── */
+.chips-wrap{background:white;padding:12px 16px;border-bottom:1px solid var(--border)}
+.chips-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
+.chips-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:6px 13px;font-size:11.5px;font-weight:600;color:var(--mid);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .18s;white-space:nowrap;user-select:none}
+.chip:hover{border-color:var(--primary-mid);color:var(--primary)}
+.chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+
+/* ── SECTION ── */
+.section{padding:16px 16px 4px}
+.sec-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--dark)}
+.sec-title span{color:var(--primary)}
+.see-all{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:var(--primary-soft);padding:4px 10px;border-radius:6px;transition:all .2s}
+.see-all:hover{background:var(--primary);color:white}
+
+/* ── H-SCROLL CARDS ── */
+.h-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.h-scroll::-webkit-scrollbar{display:none}
+
+/* ── FEATURED CARD ── */
+.fcard{flex-shrink:0;width:210px;background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:all .22s;border:1px solid var(--border)}
+.fcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(26,86,219,.2)}
+.fcard-img{width:100%;height:125px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.fcard-badge{position:absolute;top:8px;left:8px;background:var(--success);color:white;font-size:9px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.3px}
+.fcard-badge.prem{background:var(--accent)}
+.fcard-fav{position:absolute;top:8px;right:8px;background:white;border:none;border-radius:50%;width:27px;height:27px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;box-shadow:var(--shadow);transition:all .2s}
+.fcard-fav:hover{transform:scale(1.15)}
+.fcard-body{padding:11px 12px 13px}
+.fcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.fcard-type{font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px}
+.fcard-rating{font-size:10px;color:#F59E0B;font-weight:700}
+.fcard-name{font-weight:700;font-size:13px;color:var(--dark);margin-bottom:2px;line-height:1.3}
+.fcard-loc{font-size:10px;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:2px}
+.fcard-feats{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.feat{background:var(--bg);color:var(--mid);font-size:9.5px;padding:2px 6px;border-radius:5px;font-weight:500}
+.fcard-price-row{display:flex;align-items:baseline;gap:3px}
+.fcard-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--primary)}
+.fcard-mo{font-size:10px;color:var(--muted)}
+.fcard-dep{font-size:9px;color:var(--light);margin-top:1px}
+
+/* ── AI BANNER ── */
+.ai-banner{margin:16px;background:linear-gradient(135deg,#0F172A,#1E3A5F);border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:transform .2s;border:1px solid rgba(26,86,219,.3)}
+.ai-banner:hover{transform:translateY(-2px)}
+.ai-icon{width:44px;height:44px;background:var(--primary);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 12px rgba(26,86,219,.4)}
+.ai-text h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:white;margin-bottom:3px}
+.ai-text p{font-size:11.5px;color:#94A3B8;line-height:1.5;margin-bottom:9px}
+.ai-example{background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.3);border-radius:7px;padding:7px 9px;font-size:10.5px;color:#93C5FD;font-style:italic;line-height:1.4}
+
+/* ── V-CARDS ── */
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vcard{background:white;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;gap:11px;padding:11px;cursor:pointer;transition:all .22s;text-decoration:none;color:inherit;align-items:flex-start;border:1px solid var(--border)}
+.vcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(26,86,219,.2)}
+.vcard-img{width:80px;height:80px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.vcard-type{font-size:9.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.vcard-name{font-weight:700;font-size:14px;color:var(--dark);margin-bottom:2px}
+.vcard-loc{font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.vcard-tags{display:flex;gap:4px;flex-wrap:wrap}
+.vtag{background:var(--bg);color:var(--mid);font-size:9.5px;padding:2px 6px;border-radius:5px;font-weight:500}
+.vcard-right{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end}
+.vcard-rating{font-size:10px;color:#F59E0B;font-weight:700;margin-bottom:3px}
+.vcard-price{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:var(--primary)}
+.vcard-mo{font-size:9.5px;color:var(--muted)}
+.vcard-cta{background:var(--primary);color:white;border:none;border-radius:7px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px;transition:all .2s;font-family:'Inter',sans-serif}
+.vcard-cta:hover{background:var(--primary-dark)}
+
+/* ── MAP SECTION ── */
+.map-wrap{margin:16px}
+.map-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border)}
+#mapContainer{height:200px;background:#E8EEF4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;transition:all .2s;position:relative}
+#mapContainer:hover{background:#DDE6EF}
+#mapEmbed{width:100%;height:100%;border:none;display:none}
+.map-placeholder-content{display:flex;flex-direction:column;align-items:center;gap:8px}
+.map-filters{padding:12px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.map-filters::-webkit-scrollbar{display:none}
+.mftag{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:11px;font-weight:500;color:var(--mid);white-space:nowrap;cursor:pointer;flex-shrink:0;transition:all .18s}
+.mftag:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+
+/* ── CALCULATOR ── */
+.calc-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 16px 4px;border:1px solid var(--border)}
+.calc-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px}
+.calc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.calc-lbl{font-size:12.5px;color:var(--mid)}
+.calc-inp{border:1.5px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12.5px;font-family:'Inter',sans-serif;color:var(--dark);outline:none;width:100px;text-align:right;transition:border .18s;background:var(--bg2)}
+.calc-inp:focus{border-color:var(--primary);background:white}
+.calc-div{border:none;border-top:1px dashed var(--border);margin:10px 0}
+.calc-total{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calc-total-lbl{font-size:13px;font-weight:700;color:var(--dark)}
+.calc-total-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--primary)}
+.calc-action{width:100%;background:var(--accent);color:white;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.2px}
+.calc-action:hover{background:#EA6B0A;box-shadow:0 2px 8px rgba(249,115,22,.3)}
+
+/* ── SERVICES ── */
+.svc-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.svc-scroll::-webkit-scrollbar{display:none}
+.svc-card{flex-shrink:0;width:92px;background:white;border-radius:12px;box-shadow:var(--shadow);padding:13px 9px;text-align:center;cursor:pointer;transition:all .2s;border:1px solid var(--border)}
+.svc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(26,86,219,.2)}
+.svc-icon{font-size:26px;margin-bottom:5px}
+.svc-name{font-size:10px;font-weight:600;color:var(--mid);line-height:1.3}
+
+/* ── TRUST ── */
+.trust-scroll{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:3px 0 6px}
+.trust-scroll::-webkit-scrollbar{display:none}
+.trust-card{flex-shrink:0;background:white;border-radius:12px;box-shadow:var(--shadow);padding:13px 11px;text-align:center;min-width:100px;border:1px solid var(--border)}
+.trust-icon{font-size:22px;margin-bottom:5px}
+.trust-title{font-size:11px;font-weight:700;color:var(--dark);margin-bottom:2px}
+.trust-sub{font-size:9.5px;color:var(--muted)}
+
+/* ── OWNER BANNER ── */
+.owner-banner{margin:16px;background:linear-gradient(135deg,#F97316,#FB923C);border-radius:var(--radius);padding:18px;display:flex;align-items:center;gap:12px}
+.owner-emoji{font-size:44px;flex-shrink:0}
+.owner-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:white;margin-bottom:3px}
+.owner-sub{font-size:11.5px;color:rgba(255,255,255,.85);line-height:1.4;margin-bottom:11px}
+.owner-cta{background:white;color:var(--accent);border:none;border-radius:9px;padding:9px 16px;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.owner-cta:hover{transform:scale(1.03)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 12px;z-index:200;box-shadow:0 -2px 12px rgba(17,24,39,.06)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--light);font-size:9.5px;font-weight:600;min-width:52px;transition:color .18s;user-select:none}
+.nav-item.active{color:var(--primary)}
+.nav-item svg{width:21px;height:21px}
+.nav-active-bar{width:4px;height:4px;background:var(--primary);border-radius:2px;margin-bottom:-2px}
+
+/* ── OVERLAY / MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:white;border-radius:22px 22px 0 0;padding:20px 16px 36px;width:100%;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto}
+.overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--dark);margin-bottom:14px}
+.modal-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.m-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;color:var(--dark);margin-bottom:9px;transition:border .18s;background:var(--bg2)}
+.m-input:focus{border-color:var(--primary);background:white}
+.m-input::placeholder{color:var(--light)}
+.m-select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;color:var(--mid);background:var(--bg2);margin-bottom:9px;appearance:none;cursor:pointer}
+.m-select:focus{border-color:var(--primary)}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.m-chip-group{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.m-chip{background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:6px 13px;font-size:12.5px;font-weight:500;color:var(--mid);cursor:pointer;transition:all .18s;user-select:none}
+.m-chip.sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
+.m-lbl{font-size:12px;font-weight:600;color:var(--mid);margin-bottom:7px}
+.m-btn{width:100%;background:var(--primary);color:white;border:none;border-radius:11px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;margin-top:2px}
+.m-btn:hover{background:var(--primary-dark);box-shadow:0 3px 10px rgba(26,86,219,.3)}
+.m-divider{text-align:center;font-size:12px;color:var(--light);margin:12px 0;position:relative}
+.m-divider::before,.m-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border)}
+.m-divider::before{left:0}.m-divider::after{right:0}
+.g-btn{width:100%;background:white;border:1.5px solid var(--border);border-radius:11px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--dark);transition:all .2s;font-family:'Inter',sans-serif}
+.g-btn:hover{border-color:var(--primary-mid);background:var(--bg2)}
+.g-logo{width:18px;height:18px;background:linear-gradient(135deg,#4285F4,#EA4335);border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:800}
+
+/* DETAIL */
+.det-img{width:100%;height:155px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:13px}
+.det-price-box{background:var(--primary-soft);border-radius:11px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.det-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:900;color:var(--primary)}
+.det-mo{font-size:10px;color:var(--muted);font-weight:500}
+.det-dep{font-size:12px;color:var(--mid);font-weight:500}
+.det-feats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.det-feat{background:var(--bg);color:var(--mid);border-radius:7px;font-size:11.5px;padding:4px 9px;font-weight:500}
+.owner-box{background:var(--bg);border-radius:11px;padding:11px;display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.owner-av{width:42px;height:42px;background:var(--primary-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.owner-name{font-weight:700;font-size:13.5px;color:var(--dark)}
+.owner-badge{font-size:11px;color:var(--success);font-weight:600}
+.ctact-row{display:flex;gap:9px;margin-bottom:9px}
+.ctact-btn{flex:1;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.ctact-call{background:var(--primary);color:white}
+.ctact-call:hover{background:var(--primary-dark)}
+.ctact-chat{background:var(--bg);color:var(--dark);border:1.5px solid var(--border)}
+.ctact-chat:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--dark);color:white;padding:11px 20px;border-radius:50px;font-size:12.5px;font-weight:600;opacity:0;transition:all .28s;z-index:500;white-space:nowrap;pointer-events:none;max-width:85%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--success)}
+.toast.error{background:#DC2626}
+
+/* ── BG PRESETS ── */
+.bg-green{background:linear-gradient(135deg,#ECFDF5,#A7F3D0)}
+.bg-blue{background:linear-gradient(135deg,#EFF6FF,#BFDBFE)}
+.bg-orange{background:linear-gradient(135deg,#FFF7ED,#FED7AA)}
+.bg-pink{background:linear-gradient(135deg,#FDF2F8,#FBCFE8)}
+.bg-indigo{background:linear-gradient(135deg,#EEF2FF,#C7D2FE)}
+.bg-teal{background:linear-gradient(135deg,#F0FDFA,#99F6E4)}
+
+/* ── RESULTS ── */
+#searchResults{display:none;padding:14px 16px 0}
+#searchResults .sec-row{margin-bottom:10px}
+.results-count{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">🏠</div>
+    <div>
+      <div class="logo-name">HomeSathi</div>
+      <div class="logo-tag">India's Smart Rental Platform</div>
+    </div>
+  </a>
+  <div class="header-right">
+    <div class="notify-btn" onclick="showToast('No new notifications','')">🔔<span class="notify-dot"></span></div>
+    <button class="login-btn" onclick="openModal('authModal')">Login</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pill"><span class="pulse"></span>Trusted by 2L+ tenants across India</div>
+  <h1>Find your <em>perfect home</em><br>in any Indian city</h1>
+  <p class="hero-sub">Verified owners · Real photos · Fair rent · AI-matched homes</p>
+
+  <div class="search-card">
+    <div class="search-label-row">
+      <span class="ai-pill">AI Search</span>
+      <span class="search-hint">Tell AI what you need</span>
+    </div>
+    <input class="search-field" type="text" id="mainSearch" placeholder="City, area, landmark... e.g. Gurgaon Sector 62"/>
+    <div class="search-grid">
+      <select class="search-select" id="propType">
+        <option value="">Property type</option>
+        <option>Single Room</option>
+        <option>PG / Hostel</option>
+        <option>1 BHK</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>Independent Floor</option>
+        <option>Full House</option>
+      </select>
+      <select class="search-select" id="budgetSel">
+        <option value="">Budget</option>
+        <option>Under ₹5,000</option>
+        <option>₹5k – ₹10k</option>
+        <option>₹10k – ₹20k</option>
+        <option>₹20k – ₹30k</option>
+        <option>₹30k+</option>
+      </select>
+      <button class="search-btn" onclick="doSearch()">Search</button>
+    </div>
+    <button class="loc-btn" id="locBtn" onclick="getLocation()">📍 Use my current location</button>
+    <div id="locStatus"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-lbl">Verified Homes</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-lbl">Cities</div></div>
+    <div class="stat"><div class="stat-num">2L+</div><div class="stat-lbl">Happy Tenants</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-lbl">App Rating</div></div>
+  </div>
+</section>
+
+<!-- TYPE CHIPS -->
+<div class="chips-wrap">
+  <div class="chips-lbl">Browse by type</div>
+  <div class="chips-row" id="typeChips">
+    <div class="chip active" onclick="filterByType(this,'Room')">🛏 Room</div>
+    <div class="chip" onclick="filterByType(this,'Shared')">🤝 Shared</div>
+    <div class="chip" onclick="filterByType(this,'PG')">🏢 PG</div>
+    <div class="chip" onclick="filterByType(this,'1BHK')">🏠 1 BHK</div>
+    <div class="chip" onclick="filterByType(this,'2BHK')">🏡 2 BHK</div>
+    <div class="chip" onclick="filterByType(this,'3BHK')">🏘 3 BHK</div>
+    <div class="chip" onclick="filterByType(this,'Floor')">🏗 Floor</div>
+    <div class="chip" onclick="filterByType(this,'Family')">👨‍👩‍👧 Family</div>
+    <div class="chip" onclick="filterByType(this,'Couple')">💑 Couple</div>
+  </div>
+</div>
+
+<!-- SEARCH RESULTS (shown after search) -->
+<div id="searchResults">
+  <div class="sec-row">
+    <h2 class="sec-title">Search <span>Results</span></h2>
+    <span class="see-all" onclick="clearResults()">✕ Clear</span>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
+  <div class="vlist" id="resultsList"></div>
+</div>
+
+<!-- FEATURED -->
+<section class="section">
+  <div class="sec-row">
+    <h2 class="sec-title">Featured <span>Homes</span> 🔥</h2>
+    <span class="see-all" onclick="openModal('filterModal')">Filter</span>
+  </div>
+  <div class="h-scroll" id="featuredScroll">
+    <div class="fcard" onclick="openDetail('h1')">
+      <div class="fcard-img bg-green">🏡<span class="fcard-badge">Verified ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
+      <div class="fcard-body">
+        <div class="fcard-top"><span class="fcard-type">2 BHK</span><span class="fcard-rating">★ 4.9</span></div>
+        <div class="fcard-name">Sunshine Apartment</div>
+        <div class="fcard-loc">📍 Dwarka Sec 12, Delhi</div>
+        <div class="fcard-feats"><span class="feat">🅿 Parking</span><span class="feat">🛗 Lift</span><span class="feat">📶 WiFi</span></div>
+        <div class="fcard-price-row"><span class="fcard-price">₹18,000</span><span class="fcard-mo">/mo</span></div>
+        <div class="fcard-dep">Deposit: ₹36,000</div>
+      </div>
+    </div>
+
+    <div class="fcard" onclick="openDetail('h2')">
+      <div class="fcard-img bg-blue">🏢<span class="fcard-badge prem">Premium</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
+      <div class="fcard-body">
+        <div class="fcard-top"><span class="fcard-type">3 BHK</span><span class="fcard-rating">★ 4.8</span></div>
+        <div class="fcard-name">Green Valley Residency</div>
+        <div class="fcard-loc">📍 Cyber City, Gurgaon</div>
+        <div class="fcard-feats"><span class="feat">❄ AC</span><span class="feat">🍽 Meals</span><span class="feat">🔒 Security</span></div>
+        <div class="fcard-price-row"><span class="fcard-price">₹32,000</span><span class="fcard-mo">/mo</span></div>
+        <div class="fcard-dep">Deposit: ₹64,000</div>
+      </div>
+    </div>
+
+    <div class="fcard" onclick="openDetail('h3')">
+      <div class="fcard-img bg-orange">🛏<span class="fcard-badge">Verified ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
+      <div class="fcard-body">
+        <div class="fcard-top"><span class="fcard-type">PG</span><span class="fcard-rating">★ 4.7</span></div>
+        <div class="fcard-name">Boys PG Near Metro</div>
+        <div class="fcard-loc">📍 Noida Sector 18</div>
+        <div class="fcard-feats"><span class="feat">🍽 Food</span><span class="feat">📶 WiFi</span><span class="feat">🧹 Clean</span></div>
+        <div class="fcard-price-row"><span class="fcard-price">₹7,500</span><span class="fcard-mo">/mo</span></div>
+        <div class="fcard-dep">Deposit: ₹15,000</div>
+      </div>
+    </div>
+
+    <div class="fcard" onclick="openDetail('h4')">
+      <div class="fcard-img bg-pink">🏘<span class="fcard-badge">Family ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
+      <div class="fcard-body">
+        <div class="fcard-top"><span class="fcard-type">Floor</span><span class="fcard-rating">★ 4.6</span></div>
+        <div class="fcard-name">Builder Floor 1st</div>
+        <div class="fcard-loc">📍 Rohini Sec 24, Delhi</div>
+        <div class="fcard-feats"><span class="feat">🏗 3BHK</span><span class="feat">🅿 Parking</span><span class="feat">🌿 Garden</span></div>
+        <div class="fcard-price-row"><span class="fcard-price">₹22,000</span><span class="fcard-mo">/mo</span></div>
+        <div class="fcard-dep">Deposit: ₹44,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<div class="ai-banner" onclick="openModal('aiModal')">
+  <div class="ai-icon">🤖</div>
+  <div class="ai-text">
+    <h3>AI Home Assistant</h3>
+    <p>Tell AI your situation — it finds homes matched to your salary, family size, and commute.</p>
+    <div class="ai-example">"Got a job in Gurgaon Cyber City. Salary ₹50k. Family of 4. Which area is best?"</div>
+  </div>
+</div>
+
+<!-- RECOMMENDED -->
+<section class="section">
+  <div class="sec-row">
+    <h2 class="sec-title">Recommended <span>for You</span> ✨</h2>
+    <span class="see-all" onclick="openModal('filterModal')">See all</span>
+  </div>
+  <div class="vlist">
+    <div class="vcard" onclick="openDetail('h5')">
+      <div class="vcard-img bg-indigo">🏠</div>
+      <div style="flex:1;min-width:0">
+        <div class="vcard-type">1 BHK · Verified</div>
+        <div class="vcard-name">Cozy Studio Apartment</div>
+        <div class="vcard-loc">📍 Lajpat Nagar, Delhi · 0.5km metro</div>
+        <div class="vcard-tags"><span class="vtag">📶 WiFi</span><span class="vtag">❄ AC</span><span class="vtag">Semi-furnished</span></div>
+      </div>
+      <div class="vcard-right">
+        <div class="vcard-rating">★ 4.8</div>
+        <div class="vcard-price">₹12,000</div>
+        <div class="vcard-mo">/month</div>
+        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h5')">Contact</button>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openDetail('h6')">
+      <div class="vcard-img bg-teal">🏡</div>
+      <div style="flex:1;min-width:0">
+        <div class="vcard-type">2 BHK · Family</div>
+        <div class="vcard-name">Sharma Family Rental</div>
+        <div class="vcard-loc">📍 Janakpuri, Delhi · Peaceful area</div>
+        <div class="vcard-tags"><span class="vtag">🅿 Parking</span><span class="vtag">🛗 Lift</span><span class="vtag">🔒 CCTV</span></div>
+      </div>
+      <div class="vcard-right">
+        <div class="vcard-rating">★ 4.9</div>
+        <div class="vcard-price">₹16,500</div>
+        <div class="vcard-mo">/month</div>
+        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h6')">Contact</button>
+      </div>
+    </div>
+
+    <div class="vcard" onclick="openDetail('h3')">
+      <div class="vcard-img bg-orange">🤝</div>
+      <div style="flex:1;min-width:0">
+        <div class="vcard-type">PG · Girls Only</div>
+        <div class="vcard-name">Working Women PG</div>
+        <div class="vcard-loc">📍 Saket, Delhi · Girls only</div>
+        <div class="vcard-tags"><span class="vtag">🍽 3 Meals</span><span class="vtag">📶 WiFi</span><span class="vtag">Daily clean</span></div>
+      </div>
+      <div class="vcard-right">
+        <div class="vcard-rating">★ 4.7</div>
+        <div class="vcard-price">₹8,000</div>
+        <div class="vcard-mo">/month</div>
+        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h3')">Contact</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <div class="sec-row" style="padding:0 0 10px">
+    <h2 class="sec-title">Find on <span>Map</span> 🗺</h2>
+  </div>
+  <div class="map-card">
+    <div id="mapContainer" onclick="loadMap()">
+      <div class="map-placeholder-content">
+        <div style="font-size:40px">🗺</div>
+        <div style="font-size:13px;font-weight:600;color:var(--mid)">View homes on live map</div>
+        <div style="font-size:11px;color:var(--muted)">Tap to load Google Maps</div>
+      </div>
+      <iframe id="mapEmbed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-filters">
+      <span class="mftag" onclick="filterMap('office')">🏢 Near office</span>
+      <span class="mftag" onclick="filterMap('metro')">🚇 Metro nearby</span>
+      <span class="mftag" onclick="filterMap('school')">🏫 Schools</span>
+      <span class="mftag" onclick="filterMap('hospital')">🏥 Hospitals</span>
+      <span class="mftag" onclick="filterMap('market')">🛒 Markets</span>
+    </div>
+  </div>
+</div>
+
+<!-- RENT CALCULATOR -->
+<section class="section" style="padding-top:16px">
+  <div class="sec-row">
+    <h2 class="sec-title">Rent <span>Calculator</span> 🧮</h2>
+  </div>
+  <div class="calc-card">
+    <div class="calc-row"><span class="calc-lbl">Monthly rent</span><input class="calc-inp" id="cRent" type="number" value="15000" oninput="calcTotal()"/></div>
+    <div class="calc-row"><span class="calc-lbl">Electricity (est.)</span><input class="calc-inp" id="cElec" type="number" value="1500" oninput="calcTotal()"/></div>
+    <div class="calc-row"><span class="calc-lbl">Water / Maintenance</span><input class="calc-inp" id="cWater" type="number" value="500" oninput="calcTotal()"/></div>
+    <div class="calc-row"><span class="calc-lbl">Monthly commute</span><input class="calc-inp" id="cTravel" type="number" value="2000" oninput="calcTotal()"/></div>
+    <hr class="calc-div"/>
+    <div class="calc-total">
+      <span class="calc-total-lbl">Total monthly cost</span>
+      <span class="calc-total-val" id="calcResult">₹19,000</span>
+    </div>
+    <button class="calc-action" onclick="shareCalc()">📤 Save & Share Calculation</button>
+  </div>
+</section>
+
+<!-- RELOCATION SERVICES -->
+<section class="section" style="padding-top:20px">
+  <div class="sec-row">
+    <h2 class="sec-title">Relocation <span>Services</span> 🚚</h2>
+    <span class="see-all">See all</span>
+  </div>
+  <div class="svc-scroll">
+    <div class="svc-card" onclick="showService('Packers & Movers')"><div class="svc-icon">🚚</div><div class="svc-name">Packers & Movers</div></div>
+    <div class="svc-card" onclick="showService('Furniture Rental')"><div class="svc-icon">🛋</div><div class="svc-name">Furniture Rental</div></div>
+    <div class="svc-card" onclick="showService('Maid Services')"><div class="svc-icon">🧹</div><div class="svc-name">Maid Services</div></div>
+    <div class="svc-card" onclick="showService('Internet Setup')"><div class="svc-icon">📶</div><div class="svc-name">Internet Setup</div></div>
+    <div class="svc-card" onclick="showService('Gas Connection')"><div class="svc-icon">🔥</div><div class="svc-name">Gas Connection</div></div>
+    <div class="svc-card" onclick="showService('Roommate Match')"><div class="svc-icon">🤝</div><div class="svc-name">Roommate Match</div></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section" style="padding-top:20px">
+  <div class="sec-row">
+    <h2 class="sec-title">HomeSathi <span>Promise</span> 🛡</h2>
+  </div>
+  <div class="trust-scroll">
+    <div class="trust-card"><div class="trust-icon">✅</div><div class="trust-title">Verified Owners</div><div class="trust-sub">ID checked</div></div>
+    <div class="trust-card"><div class="trust-icon">📸</div><div class="trust-title">Real Photos</div><div class="trust-sub">No fake images</div></div>
+    <div class="trust-card"><div class="trust-icon">📜</div><div class="trust-title">Digital Agreement</div><div class="trust-sub">Legal & secure</div></div>
+    <div class="trust-card"><div class="trust-icon">💬</div><div class="trust-title">Secure Chat</div><div class="trust-sub">In-app only</div></div>
+    <div class="trust-card"><div class="trust-icon">⭐</div><div class="trust-title">Real Reviews</div><div class="trust-sub">From tenants</div></div>
+  </div>
+</section>
+
+<!-- OWNER BANNER -->
+<div class="owner-banner">
+  <div class="owner-emoji">🏠</div>
+  <div>
+    <div class="owner-title">Have a vacant property?</div>
+    <div class="owner-sub">List your room, floor, or full house. Earn monthly income from verified tenants.</div>
+    <button class="owner-cta" onclick="openModal('ownerModal')">List Property Free →</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="navTo(this,'home')">
+    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    Home
+  </div>
+  <div class="nav-item" onclick="navTo(this,'search')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Search
+  </div>
+  <div class="nav-item" onclick="navTo(this,'saved')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Saved
+  </div>
+  <div class="nav-item" onclick="navTo(this,'chat')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Chats
+  </div>
+  <div class="nav-item" onclick="openModal('authModal')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profile
+  </div>
+</nav>
+
+<!-- ── MODALS ── -->
+
+<!-- AUTH -->
+<div class="overlay" id="authModal" onclick="overlayClose(event,'authModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Login / Sign up</div>
+    <div class="modal-sub">Enter your mobile number — we'll send an OTP.</div>
+    <div style="display:flex;gap:8px;margin-bottom:9px">
+      <input class="m-input" style="width:58px;flex-shrink:0;margin-bottom:0" value="+91" readonly/>
+      <input class="m-input" style="flex:1;margin-bottom:0" type="tel" id="mobileNum" placeholder="10-digit mobile number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')"/>
+    </div>
+    <button class="m-btn" style="margin-bottom:12px" onclick="sendOTP()">Send OTP →</button>
+    <div class="m-divider">or continue with</div>
+    <button class="g-btn" onclick="googleLogin()"><div class="g-logo">G</div> Continue with Google</button>
+  </div>
+</div>
+
+<!-- OTP -->
+<div class="overlay" id="otpModal" onclick="overlayClose(event,'otpModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Enter OTP</div>
+    <div class="modal-sub" id="otpSubText">OTP sent to your number.</div>
+    <input class="m-input" type="tel" id="otpInput" placeholder="4-digit OTP" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')"/>
+    <button class="m-btn" onclick="verifyOTP()">Verify & Login →</button>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--muted)">Didn't receive? <span style="color:var(--primary);font-weight:600;cursor:pointer" onclick="resendOTP()">Resend OTP</span></div>
+  </div>
+</div>
+
+<!-- AI MODAL -->
+<div class="overlay" id="aiModal" onclick="overlayClose(event,'aiModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🤖 AI Home Assistant</div>
+    <div class="modal-sub">Tell us your situation — AI finds homes perfectly matched for you.</div>
+    <input class="m-input" type="text" id="aiCity" placeholder="Which city are you moving to? e.g. Gurgaon"/>
+    <input class="m-input" type="text" id="aiPurpose" placeholder="Reason for moving? Job / Study / Family"/>
+    <div class="m-row">
+      <input class="m-input" style="margin-bottom:0" type="number" id="aiSalary" placeholder="Monthly salary (₹)"/>
+      <input class="m-input" style="margin-bottom:0" type="number" id="aiMembers" placeholder="Family members"/>
+    </div>
+    <div style="margin-bottom:9px"></div>
+    <input class="m-input" type="text" id="aiOffice" placeholder="Office / College location?"/>
+    <div class="m-lbl">Budget range</div>
+    <div class="m-chip-group" id="budgetChips">
+      <div class="m-chip" onclick="selOne(this,'budgetChips')">Under ₹10k</div>
+      <div class="m-chip" onclick="selOne(this,'budgetChips')">₹10k – ₹20k</div>
+      <div class="m-chip sel" onclick="selOne(this,'budgetChips')">₹20k – ₹35k</div>
+      <div class="m-chip" onclick="selOne(this,'budgetChips')">₹35k+</div>
+    </div>
+    <button class="m-btn" onclick="askAI()">Find Homes with AI →</button>
+  </div>
+</div>
+
+<!-- FILTER MODAL -->
+<div class="overlay" id="filterModal" onclick="overlayClose(event,'filterModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Filter Homes</div>
+    <input class="m-input" type="text" id="filterCity" placeholder="City / Area / Landmark"/>
+    <div class="m-row">
+      <select class="m-select" id="filterType" style="margin-bottom:0">
+        <option value="">Property type</option>
+        <option>Single Room</option><option>PG / Hostel</option><option>1 BHK</option>
+        <option>2 BHK</option><option>3 BHK</option><option>Independent Floor</option>
+      </select>
+      <select class="m-select" id="filterFurnish" style="margin-bottom:0">
+        <option value="">Furnishing</option>
+        <option>Fully furnished</option><option>Semi furnished</option><option>Unfurnished</option>
+      </select>
+    </div>
+    <div style="margin-bottom:9px"></div>
+    <div class="m-row">
+      <input class="m-input" style="margin-bottom:0" type="number" id="filterMin" placeholder="Min rent (₹)"/>
+      <input class="m-input" style="margin-bottom:0" type="number" id="filterMax" placeholder="Max rent (₹)"/>
+    </div>
+    <div style="margin-bottom:9px"></div>
+    <div class="m-lbl">Amenities</div>
+    <div class="m-chip-group">
+      <div class="m-chip" onclick="this.classList.toggle('sel')">📶 WiFi</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">❄ AC</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">🅿 Parking</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">🛗 Lift</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">🍽 Meals</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">🔒 Security</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">⚡ Power backup</div>
+    </div>
+    <div class="m-lbl">Preferred for</div>
+    <div class="m-chip-group">
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Family</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Bachelor</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Working Women</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Students</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Couples</div>
+    </div>
+    <button class="m-btn" onclick="applyFilter()">Apply Filters →</button>
+  </div>
+</div>
+
+<!-- OWNER MODAL -->
+<div class="overlay" id="ownerModal" onclick="overlayClose(event,'ownerModal')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">List Your Property</div>
+    <div class="modal-sub">Free listing with a verified badge. Reach thousands of tenants.</div>
+    <input class="m-input" type="text" id="oName" placeholder="Your full name"/>
+    <input class="m-input" type="tel" id="oPhone" placeholder="Mobile number"/>
+    <input class="m-input" type="text" id="oAddress" placeholder="Property full address"/>
+    <div class="m-row">
+      <select class="m-select" id="oPropType" style="margin-bottom:0">
+        <option value="">Property type</option>
+        <option>Single Room</option><option>1 BHK</option><option>2 BHK</option>
+        <option>3 BHK</option><option>Full Floor</option><option>Full House</option>
+      </select>
+      <input class="m-input" style="margin-bottom:0" type="number" id="oRent" placeholder="Monthly rent (₹)"/>
+    </div>
+    <div style="margin-bottom:9px"></div>
+    <div class="m-lbl">Preferred tenants</div>
+    <div class="m-chip-group">
+      <div class="m-chip sel" onclick="this.classList.toggle('sel')">Family</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Bachelor</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Working Women</div>
+      <div class="m-chip" onclick="this.classList.toggle('sel')">Students</div>
+    </div>
+    <button class="m-btn" onclick="submitProperty()">Submit Property →</button>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="detailModal" onclick="overlayClose(event,'detailModal')">
+  <div class="modal" id="detailContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const homes = {
+  h1:{name:'Sunshine Apartment',type:'2 BHK',loc:'Dwarka Sec 12, Delhi',price:18000,deposit:36000,rating:4.9,emoji:'🏡',bg:'bg-green',owner:'Rajesh Sharma',badge:'✅ Verified Owner',desc:'Sunlit 2 BHK in peaceful Dwarka. Perfect for families. Metro 800m away. All modern amenities included.',feats:['📶 WiFi','❄ AC in all rooms','🅿 Covered parking','🛗 Lift','🔒 24/7 security','⚡ Power backup','🌿 Garden view']},
+  h2:{name:'Green Valley Residency',type:'3 BHK',loc:'Cyber City, Gurgaon',price:32000,deposit:64000,rating:4.8,emoji:'🏢',bg:'bg-blue',owner:'Priya Malhotra',badge:'✅ Verified · Premium',desc:'Luxurious 3 BHK in the heart of Gurgaon. Walking distance to Cyber City offices. Fully furnished with premium fittings.',feats:['❄ Central AC','🍽 3 meals included','🅿 2 car parking','🛗 High-speed lift','🏊 Swimming pool','🏋 Gym','📶 100 Mbps WiFi']},
+  h3:{name:'Boys PG Near Metro',type:'PG / Shared',loc:'Noida Sector 18',price:7500,deposit:15000,rating:4.7,emoji:'🛏',bg:'bg-orange',owner:'Sunita Gupta',badge:'✅ Verified Owner',desc:'Budget-friendly PG for working professionals. Metro right next door. Clean rooms, daily meals, and housekeeping included.',feats:['🍽 3 meals daily','📶 WiFi','🧹 Daily cleaning','🧺 Laundry','🔒 CCTV','🛁 Attached bathroom']},
+  h4:{name:'Builder Floor 1st',type:'Independent Floor',loc:'Rohini Sec 24, Delhi',price:22000,deposit:44000,rating:4.6,emoji:'🏘',bg:'bg-pink',owner:'Anil Verma',badge:'✅ Verified Owner',desc:'Spacious 3 BHK first floor in family-friendly Rohini. Elderly couple owners on ground floor. Very safe neighborhood.',feats:['🏗 3 BHK + study room','🅿 Parking','🌿 Lawn access','🔒 Gated community','🐕 Pet friendly','📺 Cable TV']},
+  h5:{name:'Cozy Studio Apartment',type:'1 BHK',loc:'Lajpat Nagar, Delhi',price:12000,deposit:24000,rating:4.8,emoji:'🏠',bg:'bg-indigo',owner:'Meena Kapoor',badge:'✅ Verified Owner',desc:'Perfect 1 BHK for singles or couples. Lajpat Nagar market 5 min walk. Metro just 500 meters away.',feats:['📶 WiFi','❄ AC','🛋 Semi-furnished','🍳 Modern kitchen','🧺 Washing machine','🔒 Digital door lock']},
+  h6:{name:'Sharma Family Rental',type:'2 BHK',loc:'Janakpuri, Delhi',price:16500,deposit:33000,rating:4.9,emoji:'🏡',bg:'bg-teal',owner:'D.P. Sharma',badge:'✅ Verified · Family preferred',desc:'Lovely 2 BHK in peaceful Janakpuri. Owner family lives upstairs — very safe for families with kids. School 200m away.',feats:['🅿 Parking','🛗 Lift','🔒 24h security','🌿 Park nearby','🏫 School 200m','🏥 Hospital 500m']},
+};
+
+const allHomes = Object.values(homes);
+
+// ── STATE ──
+let userLoggedIn = false;
+let savedHomes = new Set();
+let mockOTP = '';
+let userPhone = '';
+let userLat = null, userLng = null;
+let mapLoaded = false;
+
+// ── TOAST ──
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── OVERLAY ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function overlayClose(e, id) { if(e.target.id===id) document.getElementById(id).classList.remove('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ── CHIPS ──
+function filterByType(el, type) {
+  document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = allHomes.filter(h => h.type.toLowerCase().includes(type.toLowerCase()) || h.feats.some(f => f.toLowerCase().includes(type.toLowerCase())));
+  if(filtered.length > 0) {
+    showResults(filtered, 'Type: '+type);
+    window.scrollTo({top: document.getElementById('searchResults').offsetTop - 60, behavior:'smooth'});
+  } else {
+    showToast('Showing all homes for: '+type);
+  }
+}
+
+function selOne(el, groupId) {
+  document.querySelectorAll('#'+groupId+' .m-chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ── SEARCH ──
+function doSearch() {
+  const q = document.getElementById('mainSearch').value.trim();
+  const type = document.getElementById('propType').value;
+  const budget = document.getElementById('budgetSel').value;
+  if(!q && !type && !budget) { showToast('Please enter a city or area to search'); return; }
+  closeModal('filterModal');
+  let results = allHomes.filter(h => {
+    const matchQ = !q || h.loc.toLowerCase().includes(q.toLowerCase()) || h.name.toLowerCase().includes(q.toLowerCase());
+    const matchType = !type || h.type.toLowerCase().includes(type.toLowerCase().replace(/\s/g,''));
+    let matchBudget = true;
+    if(budget) {
+      const p = h.price;
+      if(budget.includes('5,000')) matchBudget = p < 5000;
+      else if(budget.includes('5k')) matchBudget = p >= 5000 && p <= 10000;
+      else if(budget.includes('10k')) matchBudget = p >= 10000 && p <= 20000;
+      else if(budget.includes('20k')) matchBudget = p >= 20000 && p <= 30000;
+      else if(budget.includes('30k')) matchBudget = p >= 30000;
+    }
+    return matchQ && matchType && matchBudget;
+  });
+  if(results.length === 0) {
+    showToast('No homes found. Try a different search.','error');
+    clearResults();
+    return;
+  }
+  showResults(results, q || type || 'Search');
+  window.scrollTo({top: document.getElementById('searchResults').offsetTop - 60, behavior:'smooth'});
+}
+
+function showResults(results, label) {
+  const sec = document.getElementById('searchResults');
+  const list = document.getElementById('resultsList');
+  const count = document.getElementById('resultsCount');
+  sec.style.display = 'block';
+  count.textContent = results.length + ' home' + (results.length!==1?'s':'') + ' found' + (label?' for "'+label+'"':'');
+  list.innerHTML = results.map(h => {
+    const id = Object.keys(homes).find(k => homes[k]===h);
+    return `<div class="vcard" onclick="openDetail('${id}')">
+      <div class="vcard-img ${h.bg}">${h.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div class="vcard-type">${h.type}</div>
+        <div class="vcard-name">${h.name}</div>
+        <div class="vcard-loc">📍 ${h.loc}</div>
+        <div class="vcard-tags">${h.feats.slice(0,3).map(f=>'<span class="vtag">'+f+'</span>').join('')}</div>
+      </div>
+      <div class="vcard-right">
+        <div class="vcard-rating">★ ${h.rating}</div>
+        <div class="vcard-price">₹${h.price.toLocaleString('en-IN')}</div>
+        <div class="vcard-mo">/month</div>
+        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('${id}')">Contact</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearResults() {
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('resultsList').innerHTML = '';
+}
+
+function applyFilter() {
+  const city = document.getElementById('filterCity').value.trim();
+  const type = document.getElementById('filterType').value;
+  const minR = parseInt(document.getElementById('filterMin').value)||0;
+  const maxR = parseInt(document.getElementById('filterMax').value)||Infinity;
+  let results = allHomes.filter(h => {
+    const matchCity = !city || h.loc.toLowerCase().includes(city.toLowerCase());
+    const matchType = !type || h.type.toLowerCase().includes(type.toLowerCase().replace(/\s/g,''));
+    const matchBudget = h.price >= minR && h.price <= maxR;
+    return matchCity && matchType && matchBudget;
+  });
+  closeModal('filterModal');
+  if(results.length===0) { showToast('No results with those filters. Try broadening your search.','error'); return; }
+  showResults(results, 'Filtered');
+  window.scrollTo({top:document.getElementById('searchResults').offsetTop-60,behavior:'smooth'});
+}
+
+// ── FAVOURITES ──
+function favCard(e, btn) {
+  e.stopPropagation();
+  const saved = btn.textContent === '🤍';
+  btn.textContent = saved ? '❤️' : '🤍';
+  showToast(saved ? 'Saved to favourites ❤️' : 'Removed from favourites', saved?'success':'');
+}
+
+// ── DETAIL ──
+function openDetail(id) {
+  const h = homes[id]; if(!h) return;
+  document.getElementById('detailContent').innerHTML = `
+    <div class="modal-handle"></div>
+    <div class="det-img ${h.bg}">${h.emoji}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <span style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px">${h.type} · Verified ✓</span>
+      <span style="font-size:11px;color:#F59E0B;font-weight:700">★ ${h.rating}</span>
+    </div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--dark);margin-bottom:3px">${h.name}</h2>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:11px">📍 ${h.loc}</p>
+    <div class="det-price-box">
+      <div><div class="det-price">₹${h.price.toLocaleString('en-IN')}</div><div class="det-mo">/month</div></div>
+      <div class="det-dep">Deposit: ₹${h.deposit.toLocaleString('en-IN')}</div>
+    </div>
+    <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:13px">${h.desc}</p>
+    <div class="det-feats">${h.feats.map(f=>`<span class="det-feat">${f}</span>`).join('')}</div>
+    <div class="owner-box">
+      <div class="owner-av">👤</div>
+      <div>
+        <div class="owner-name">${h.owner}</div>
+        <div class="owner-badge">${h.badge}</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;background:var(--success-soft);color:var(--success);padding:4px 8px;border-radius:6px;font-weight:600">Active today</div>
+    </div>
+    <div class="ctact-row">
+      <button class="ctact-btn ctact-call" onclick="callOwner('${h.owner}')">📞 Call Owner</button>
+      <button class="ctact-btn ctact-chat" onclick="chatOwner('${h.owner}')">💬 Chat</button>
+    </div>
+    <button style="width:100%;background:var(--primary);color:white;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'" onclick="bookVisit('${h.owner}')">
+      🏠 Book a Site Visit
+    </button>`;
+  openModal('detailModal');
+}
+
+function callOwner(name) { showToast('Calling '+name+'...','success'); }
+function chatOwner(name) { showToast('Chat opened with '+name,'success'); closeModal('detailModal'); }
+function bookVisit(name) { showToast('Site visit request sent to '+name+' ✅','success'); closeModal('detailModal'); }
+
+// ── AUTH ──
+function sendOTP() {
+  const num = document.getElementById('mobileNum').value;
+  if(num.length !== 10) { showToast('Please enter a valid 10-digit number','error'); return; }
+  userPhone = num;
+  mockOTP = Math.floor(1000+Math.random()*9000).toString();
+  console.log('Demo OTP:', mockOTP);
+  document.getElementById('otpSubText').textContent = 'OTP sent to +91 '+num+'. (Demo: check console)';
+  closeModal('authModal');
+  openModal('otpModal');
+  showToast('OTP sent to +91 '+num);
+}
+
+function verifyOTP() {
+  const entered = document.getElementById('otpInput').value;
+  if(entered.length !== 4) { showToast('Enter a 4-digit OTP','error'); return; }
+  if(entered === mockOTP || entered === '1234') {
+    userLoggedIn = true;
+    closeModal('otpModal');
+    showToast('Logged in successfully! Welcome ✅','success');
+    document.querySelector('.login-btn').textContent = 'Profile';
+  } else {
+    showToast('Incorrect OTP. Try again.','error');
+    document.getElementById('otpInput').value = '';
+  }
+}
+
+function resendOTP() {
+  mockOTP = Math.floor(1000+Math.random()*9000).toString();
+  console.log('New OTP:', mockOTP);
+  showToast('New OTP sent to +91 '+userPhone);
+}
+
+function googleLogin() {
+  closeModal('authModal');
+  showToast('Signing in with Google...','');
+  setTimeout(() => {
+    userLoggedIn = true;
+    showToast('Google login successful! Welcome ✅','success');
+    document.querySelector('.login-btn').textContent = 'Profile';
+  }, 1500);
+}
+
+// ── LOCATION ──
+function getLocation() {
+  const btn = document.getElementById('locBtn');
+  const status = document.getElementById('locStatus');
+  btn.textContent = '📍 Getting location...';
+  btn.style.opacity = '.7';
+  if(!navigator.geolocation) {
+    showToast('Geolocation not supported by your browser','error');
+    btn.textContent = '📍 Use my current location';
+    btn.style.opacity = '1';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      userLat = pos.coords.latitude;
+      userLng = pos.coords.longitude;
+      btn.textContent = '✅ Location detected';
+      btn.style.background = 'var(--success-soft)';
+      status.style.display = 'block';
+      status.textContent = `📍 Lat ${userLat.toFixed(4)}, Lng ${userLng.toFixed(4)} — searching nearby homes...`;
+      document.getElementById('locStatus').style.display = 'block';
+      reverseGeocode(userLat, userLng);
+      showToast('Location detected! Finding nearby homes','success');
+    },
+    err => {
+      let msg = 'Location access denied. Please enable in browser settings.';
+      if(err.code === 1) msg = 'Location access denied. Enable in browser settings.';
+      else if(err.code === 2) msg = 'Location unavailable. Check your connection.';
+      else if(err.code === 3) msg = 'Location timed out. Try again.';
+      showToast(msg,'error');
+      btn.textContent = '📍 Use my current location';
+      btn.style.opacity = '1';
+    },
+    {enableHighAccuracy:true, timeout:8000, maximumAge:0}
+  );
+}
+
+function reverseGeocode(lat, lng) {
+  fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+    .then(r => r.json())
+    .then(data => {
+      const city = data.address.city || data.address.town || data.address.state_district || '';
+      const area = data.address.suburb || data.address.neighbourhood || '';
+      const field = document.getElementById('mainSearch');
+      field.value = (area ? area+', ' : '') + city;
+      document.getElementById('locStatus').textContent = `📍 ${data.display_name.split(',').slice(0,3).join(',').trim()}`;
+    })
+    .catch(() => {
+      document.getElementById('mainSearch').value = `Near (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
+    });
+}
+
+// ── MAP ──
+function loadMap() {
+  const container = document.getElementById('mapContainer');
+  const iframe = document.getElementById('mapEmbed');
+  const placeholder = container.querySelector('.map-placeholder-content');
+  let q = 'rental+homes+Delhi+India';
+  if(userLat && userLng) {
+    q = `rental+homes+near+${userLat},${userLng}`;
+    iframe.src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
+  } else {
+    iframe.src = `https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3yEo&q=rental+homes+in+Delhi+India`;
+    iframe.src = `https://maps.google.com/maps?q=rental+homes+Delhi+India&z=12&output=embed`;
+  }
+  if(placeholder) placeholder.style.display = 'none';
+  iframe.style.display = 'block';
+  container.style.cursor = 'default';
+  container.onclick = null;
+  mapLoaded = true;
+  showToast('Map loaded — showing rental areas','success');
+}
+
+function filterMap(type) {
+  const labels = {office:'offices near me',metro:'metro stations Delhi',school:'schools near me',hospital:'hospitals near me',market:'markets near me'};
+  if(!mapLoaded) { loadMap(); return; }
+  showToast('Showing '+labels[type]+' on map');
+}
+
+// ── CALCULATOR ──
+function calcTotal() {
+  const r = Math.max(0, parseInt(document.getElementById('cRent').value)||0);
+  const e = Math.max(0, parseInt(document.getElementById('cElec').value)||0);
+  const w = Math.max(0, parseInt(document.getElementById('cWater').value)||0);
+  const t = Math.max(0, parseInt(document.getElementById('cTravel').value)||0);
+  const total = r+e+w+t;
+  document.getElementById('calcResult').textContent = '₹'+total.toLocaleString('en-IN');
+}
+
+function shareCalc() {
+  const result = document.getElementById('calcResult').textContent;
+  const r = document.getElementById('cRent').value;
+  const text = `HomeSathi Rent Calculation\nRent: ₹${parseInt(r).toLocaleString('en-IN')}\nTotal monthly cost: ${result}\n\nFind verified homes at HomeSathi!`;
+  if(navigator.share) {
+    navigator.share({title:'HomeSathi Calculation',text}).catch(()=>{});
+  } else if(navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(()=>showToast('Calculation copied to clipboard 📋','success'));
+  } else {
+    showToast('Calculation: Total monthly cost = '+result,'success');
+  }
+}
+
+// ── AI ──
+function askAI() {
+  const city = document.getElementById('aiCity').value || 'your city';
+  const salary = document.getElementById('aiSalary').value;
+  const members = document.getElementById('aiMembers').value;
+  const budget = document.querySelector('#budgetChips .m-chip.sel')?.textContent || '';
+  if(!city.trim() || city==='your city') { showToast('Please enter the city you are moving to','error'); return; }
+  closeModal('aiModal');
+  showToast('AI finding best homes in '+city+'...');
+  setTimeout(() => {
+    let results = allHomes.filter(h => h.loc.toLowerCase().includes(city.split(' ')[0].toLowerCase()));
+    if(results.length===0) results = allHomes;
+    showResults(results, 'AI matched in '+city);
+    window.scrollTo({top:document.getElementById('searchResults').offsetTop-60,behavior:'smooth'});
+    showToast('AI found '+results.length+' homes matching your profile!','success');
+  }, 1800);
+}
+
+// ── SERVICES ──
+function showService(name) {
+  showToast('Connecting to '+name+' partners...');
+  setTimeout(()=>showToast(name+' — 12 providers found near you ✅','success'), 1500);
+}
+
+// ── OWNER ──
+function submitProperty() {
+  const name = document.getElementById('oName').value.trim();
+  const phone = document.getElementById('oPhone').value.trim();
+  const addr = document.getElementById('oAddress').value.trim();
+  if(!name||!phone||!addr) { showToast('Please fill all required fields','error'); return; }
+  if(phone.replace(/\D/g,'').length<10) { showToast('Enter a valid mobile number','error'); return; }
+  closeModal('ownerModal');
+  showToast('Property submitted! Verification takes 24 hours ✅','success');
+}
+
+// ── NAV ──
+function navTo(el, page) {
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  const actions = {
+    home: ()=>window.scrollTo({top:0,behavior:'smooth'}),
+    search: ()=>openModal('filterModal'),
+    saved: ()=>showToast(savedHomes.size>0?savedHomes.size+' saved homes':'No saved homes yet. Tap ♡ on any listing.'),
+    chat: ()=>showToast('No active chats yet. Contact an owner to start chatting.')
+  };
+  if(actions[page]) actions[page]();
+}
+
+// init calc
+calcTotal();
+</script>
+</body>
+</html>
