@@ -1,1103 +1,1585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>HomeSathi – India's Smart Rental Platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homesathi — Ghar Dhoondo, Bharose Ke Saath</title>
+<meta name="description" content="Homesathi helps you find rooms, PGs, flats and houses by budget, location and colony — with verified listings, direct applications and instant rent agreements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Karla:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* ============ TOKENS ============ */
 :root{
-  --primary:#1A56DB;
-  --primary-dark:#1344B8;
-  --primary-soft:#EEF2FF;
-  --primary-mid:#6388F5;
-  --accent:#F97316;
-  --accent-soft:#FFF4EC;
-  --success:#059669;
-  --success-soft:#ECFDF5;
-  --dark:#111827;
-  --mid:#374151;
-  --muted:#6B7280;
-  --light:#9CA3AF;
-  --bg:#F3F4F6;
-  --bg2:#F9FAFB;
-  --white:#FFFFFF;
-  --border:#E5E7EB;
-  --border2:#D1D5DB;
-  --radius:14px;
-  --radius-sm:8px;
-  --shadow:0 1px 8px rgba(17,24,39,0.07),0 2px 4px rgba(17,24,39,0.04);
-  --shadow-md:0 4px 20px rgba(17,24,39,0.1),0 2px 8px rgba(17,24,39,0.06);
-  --shadow-lg:0 8px 40px rgba(26,86,219,0.12),0 4px 16px rgba(17,24,39,0.08);
+  --ink:#241a12;
+  --indigo:#1B2A4A;
+  --indigo-2:#25375f;
+  --teal:#0F5C56;
+  --teal-2:#12726A;
+  --marigold:#E8A93B;
+  --marigold-2:#D6912A;
+  --paper:#FBF4E6;
+  --paper-2:#F3E9D6;
+  --card:#FFFDF8;
+  --brick:#C1502E;
+  --brick-2:#A63F22;
+  --line:#DFCFA9;
+  --line-soft:#EADFC4;
+  --muted:#6b5c48;
+  --shadow: 0 10px 30px -12px rgba(27,42,74,0.25);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:'Karla', -apple-system, sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.035;
+  background-image:radial-gradient(var(--ink) .6px, transparent .6px);
+  background-size:14px 14px;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; color:var(--indigo); letter-spacing:-0.01em}
+p{margin:0}
+button{font-family:inherit; cursor:pointer}
+.mono{font-family:var(--font-mono)}
+.hidden{display:none !important}
+.container{max-width:1180px; margin:0 auto; padding:0 24px}
+.eyebrow{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--teal-2); font-weight:600;
+}
+.section{padding:64px 0}
+.section-tight{padding:40px 0}
+.divider-stamped{
+  height:1px; border:none; margin:0;
+  background-image:linear-gradient(to right, var(--line) 60%, transparent 0%);
+  background-size:14px 1px; background-repeat:repeat-x;
 }
 
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  padding:12px 22px; border-radius:999px; font-weight:700; font-size:15px;
+  border:1.5px solid transparent; transition:.15s ease; white-space:nowrap;
+}
+.btn-primary{background:var(--marigold); color:var(--indigo); box-shadow:0 4px 0 var(--marigold-2);}
+.btn-primary:hover{transform:translateY(2px); box-shadow:0 2px 0 var(--marigold-2);}
+.btn-dark{background:var(--indigo); color:var(--paper); box-shadow:0 4px 0 #0e1830;}
+.btn-dark:hover{transform:translateY(2px); box-shadow:0 2px 0 #0e1830;}
+.btn-outline{background:transparent; border-color:var(--indigo); color:var(--indigo);}
+.btn-outline:hover{background:var(--indigo); color:var(--paper);}
+.btn-teal{background:var(--teal); color:#fff; box-shadow:0 4px 0 #073e3a;}
+.btn-teal:hover{transform:translateY(2px); box-shadow:0 2px 0 #073e3a;}
+.btn-ghost{background:transparent; color:var(--indigo); border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--indigo);}
+.btn-sm{padding:8px 16px; font-size:13.5px; border-radius:999px;}
+.btn-danger{background:#fff; color:var(--brick); border-color:var(--brick);}
+.btn-danger:hover{background:var(--brick); color:#fff;}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none !important}
 
-/* ── HEADER ── */
-header{background:var(--white);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(17,24,39,0.05)}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),#5B8DF8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(26,86,219,0.3)}
-.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--dark)}
-.logo-tag{font-size:9px;color:var(--muted);font-weight:500;letter-spacing:.3px}
-.header-right{display:flex;gap:8px;align-items:center}
-.notify-btn{width:34px;height:34px;background:var(--bg);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;position:relative;transition:all .2s}
-.notify-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#EF4444;border-radius:50%;border:1.5px solid white}
-.login-btn{background:var(--primary);color:white;border:none;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;letter-spacing:.2px}
-.login-btn:hover{background:var(--primary-dark);box-shadow:0 2px 8px rgba(26,86,219,0.3)}
+/* ============ NAV ============ */
+#topbar{
+  position:sticky; top:0; z-index:100; background:rgba(251,244,230,.92); backdrop-filter:blur(8px);
+  border-bottom:1.5px solid var(--line);
+}
+.topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto; gap:18px;}
+.brand{display:flex; align-items:center; gap:10px; cursor:pointer;}
+.brand-mark{
+  width:38px; height:38px; border-radius:10px; background:var(--indigo);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.brand-name{font-family:var(--font-display); font-weight:700; font-size:21px; color:var(--indigo); line-height:1;}
+.brand-tag{font-size:10.5px; color:var(--teal-2); font-family:var(--font-mono); letter-spacing:.08em; text-transform:uppercase;}
+.navlinks{display:flex; gap:6px; align-items:center;}
+.navlink{
+  padding:9px 14px; border-radius:999px; font-weight:600; font-size:14.5px; color:var(--indigo);
+  background:transparent; border:none; transition:.15s;
+}
+.navlink:hover{background:var(--paper-2)}
+.navlink.active{background:var(--indigo); color:var(--paper);}
+.nav-right{display:flex; align-items:center; gap:10px;}
+.lang-toggle{
+  display:flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; font-family:var(--font-mono); font-size:12px; font-weight:600;
+}
+.lang-toggle button{padding:7px 11px; border:none; background:transparent; color:var(--muted);}
+.lang-toggle button.active{background:var(--indigo); color:var(--paper);}
+.hamburger{display:none;}
+@media (max-width:980px){
+  .navlinks{display:none}
+  .hamburger{display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:1.5px solid var(--line); background:transparent;}
+}
 
-/* ── HERO ── */
-.hero{background:linear-gradient(150deg,#0F172A 0%,#1E3A5F 50%,#1A56DB22 100%);padding:24px 16px 20px;color:white;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(26,86,219,.25) 0%,transparent 70%);pointer-events:none}
-.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:5px 12px;font-size:11px;font-weight:600;color:#93C5FD;margin-bottom:14px;backdrop-filter:blur(4px)}
-.pulse{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#60A5FA,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-sub{font-size:12.5px;color:#94A3B8;margin-bottom:20px;line-height:1.55}
+/* ============ STAMP (signature element) ============ */
+.stamp{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:64px; height:64px; flex-shrink:0;
+}
+.stamp svg{width:100%; height:100%; animation:none;}
+.stamp .ring-text{fill:var(--brick); font-family:var(--font-mono); font-size:6.6px; letter-spacing:1.5px;}
+.stamp .ring-circle{fill:none; stroke:var(--brick); stroke-width:1.4; stroke-dasharray:2.4 2.2;}
+.stamp .ring-circle2{fill:none; stroke:var(--brick); stroke-width:1;}
+.stamp .check{stroke:var(--brick); stroke-width:5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.stamp.sm{width:40px; height:40px;}
+.stamp.teal .ring-text, .stamp.teal .ring-circle, .stamp.teal .ring-circle2, .stamp.teal .check{stroke:var(--teal); fill:var(--teal);}
+.card:hover .stamp, .listing-card:hover .stamp{transform:rotate(-8deg); transition:.3s;}
 
-/* ── SEARCH CARD ── */
-.search-card{background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-md);margin-bottom:18px}
-.search-label-row{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.ai-pill{background:var(--primary-soft);color:var(--primary);font-size:10px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.3px}
-.search-hint{font-size:11px;color:var(--muted)}
-.search-field{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--dark);outline:none;transition:border .2s;background:var(--bg2)}
-.search-field:focus{border-color:var(--primary);background:white}
-.search-field::placeholder{color:var(--light)}
-.search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
-.search-select{border:1.5px solid var(--border);border-radius:9px;padding:9px 10px;font-size:12px;font-family:'Inter',sans-serif;color:var(--mid);background:var(--bg2);outline:none;cursor:pointer;width:100%;appearance:none;-webkit-appearance:none}
-.search-select:focus{border-color:var(--primary)}
-.search-btn{background:var(--primary);color:white;border:none;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;font-family:'Inter',sans-serif}
-.search-btn:hover{background:var(--primary-dark);box-shadow:0 2px 8px rgba(26,86,219,.3)}
-.loc-btn{display:flex;align-items:center;gap:5px;background:var(--success-soft);border:none;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:600;color:var(--success);cursor:pointer;margin-top:7px;width:100%;justify-content:center;transition:all .2s;font-family:'Inter',sans-serif}
-.loc-btn:hover{background:#D1FAE5}
-#locStatus{display:none;font-size:11px;color:var(--success);margin-top:5px;font-weight:500}
+/* ============ HERO ============ */
+.hero{position:relative; padding:56px 0 40px; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(34px,5vw,54px); font-weight:700; line-height:1.06;}
+.hero h1 em{font-style:normal; color:var(--brick); position:relative;}
+.hero-sub{font-size:17px; color:var(--muted); max-width:480px; margin-top:16px;}
+.hero-stats{display:flex; gap:26px; margin-top:28px; flex-wrap:wrap;}
+.hero-stat b{font-family:var(--font-mono); font-size:22px; color:var(--indigo); display:block;}
+.hero-stat span{font-size:12.5px; color:var(--muted);}
+.hero-art{
+  background:var(--indigo); border-radius:20px; padding:26px; position:relative;
+  box-shadow:var(--shadow); color:var(--paper);
+  background-image:linear-gradient(160deg, var(--indigo) 60%, var(--indigo-2));
+}
+.hero-art .passbook-line{display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed rgba(251,244,230,.25); font-family:var(--font-mono); font-size:12.5px;}
+.hero-art .passbook-line:last-child{border-bottom:none;}
+.hero-art-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+.hero-art-head h4{color:var(--paper); font-size:15px;}
 
-/* ── STATS ── */
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.stat{text-align:center;padding:2px 0}
-.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:white;line-height:1}
-.stat-lbl{font-size:9px;color:#94A3B8;margin-top:2px;font-weight:500}
+/* Search widget */
+.search-widget{
+  background:var(--card); border:1.5px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+  padding:16px; margin-top:30px; display:grid; grid-template-columns:1.3fr 1fr 1fr auto; gap:10px;
+}
+@media (max-width:760px){.search-widget{grid-template-columns:1fr;}}
+.field{display:flex; flex-direction:column; gap:4px; text-align:left;}
+.field label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
+.field input, .field select, .field textarea{
+  border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:14.5px; background:#fff; color:var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);}
 
-/* ── TYPE CHIPS ── */
-.chips-wrap{background:white;padding:12px 16px;border-bottom:1px solid var(--border)}
-.chips-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
-.chips-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.chips-row::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:6px 13px;font-size:11.5px;font-weight:600;color:var(--mid);cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .18s;white-space:nowrap;user-select:none}
-.chip:hover{border-color:var(--primary-mid);color:var(--primary)}
-.chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+/* ============ CARDS ============ */
+.card{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+.pad{padding:22px;}
+.grid{display:grid; gap:20px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:900px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr;}}
 
-/* ── SECTION ── */
-.section{padding:16px 16px 4px}
-.sec-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sec-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--dark)}
-.sec-title span{color:var(--primary)}
-.see-all{font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;background:var(--primary-soft);padding:4px 10px;border-radius:6px;transition:all .2s}
-.see-all:hover{background:var(--primary);color:white}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; gap:20px; flex-wrap:wrap;}
+.section-head h2{font-size:clamp(24px,3vw,32px);}
 
-/* ── H-SCROLL CARDS ── */
-.h-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.h-scroll::-webkit-scrollbar{display:none}
+/* Listing card */
+.listing-card{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; transition:.2s; cursor:pointer;}
+.listing-card:hover{transform:translateY(-3px); border-color:var(--teal);}
+.listing-photo{position:relative; height:170px; background:linear-gradient(135deg,var(--paper-2),var(--line-soft)); display:flex; align-items:center; justify-content:center;}
+.listing-photo .ph-icon{opacity:.35; width:52px; height:52px;}
+.badge{font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:.05em; padding:4px 9px; border-radius:999px; text-transform:uppercase;}
+.badge-verified{background:var(--teal); color:#fff;}
+.badge-new{background:var(--marigold); color:var(--indigo);}
+.badge-top{position:absolute; top:10px; left:10px; display:flex; gap:6px;}
+.fav-btn{position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.9); border:none; display:flex; align-items:center; justify-content:center;}
+.fav-btn.active svg{fill:var(--brick); stroke:var(--brick);}
+.listing-body{padding:16px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.listing-price{font-family:var(--font-mono); font-size:19px; font-weight:600; color:var(--indigo);}
+.listing-price span{font-size:12px; color:var(--muted); font-weight:400;}
+.listing-title{font-weight:700; font-size:15.5px;}
+.listing-loc{font-size:13px; color:var(--muted); display:flex; gap:5px; align-items:center;}
+.tag-row{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;}
+.tag{font-size:11.5px; background:var(--paper-2); border:1px solid var(--line); padding:3px 9px; border-radius:999px; color:var(--muted);}
+.listing-foot{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-top:1px dashed var(--line);}
 
-/* ── FEATURED CARD ── */
-.fcard{flex-shrink:0;width:210px;background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:all .22s;border:1px solid var(--border)}
-.fcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(26,86,219,.2)}
-.fcard-img{width:100%;height:125px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
-.fcard-badge{position:absolute;top:8px;left:8px;background:var(--success);color:white;font-size:9px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.3px}
-.fcard-badge.prem{background:var(--accent)}
-.fcard-fav{position:absolute;top:8px;right:8px;background:white;border:none;border-radius:50%;width:27px;height:27px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;box-shadow:var(--shadow);transition:all .2s}
-.fcard-fav:hover{transform:scale(1.15)}
-.fcard-body{padding:11px 12px 13px}
-.fcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
-.fcard-type{font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px}
-.fcard-rating{font-size:10px;color:#F59E0B;font-weight:700}
-.fcard-name{font-weight:700;font-size:13px;color:var(--dark);margin-bottom:2px;line-height:1.3}
-.fcard-loc{font-size:10px;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:2px}
-.fcard-feats{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
-.feat{background:var(--bg);color:var(--mid);font-size:9.5px;padding:2px 6px;border-radius:5px;font-weight:500}
-.fcard-price-row{display:flex;align-items:baseline;gap:3px}
-.fcard-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--primary)}
-.fcard-mo{font-size:10px;color:var(--muted)}
-.fcard-dep{font-size:9px;color:var(--light);margin-top:1px}
+/* icons */
+.icon{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0;}
 
-/* ── AI BANNER ── */
-.ai-banner{margin:16px;background:linear-gradient(135deg,#0F172A,#1E3A5F);border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:transform .2s;border:1px solid rgba(26,86,219,.3)}
-.ai-banner:hover{transform:translateY(-2px)}
-.ai-icon{width:44px;height:44px;background:var(--primary);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 12px rgba(26,86,219,.4)}
-.ai-text h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:white;margin-bottom:3px}
-.ai-text p{font-size:11.5px;color:#94A3B8;line-height:1.5;margin-bottom:9px}
-.ai-example{background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.3);border-radius:7px;padding:7px 9px;font-size:10.5px;color:#93C5FD;font-style:italic;line-height:1.4}
+/* Steps */
+.step-card{position:relative; padding-left:0;}
+.step-num{font-family:var(--font-mono); font-size:13px; color:var(--brick); font-weight:700;}
 
-/* ── V-CARDS ── */
-.vlist{display:flex;flex-direction:column;gap:10px}
-.vcard{background:white;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;gap:11px;padding:11px;cursor:pointer;transition:all .22s;text-decoration:none;color:inherit;align-items:flex-start;border:1px solid var(--border)}
-.vcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(26,86,219,.2)}
-.vcard-img{width:80px;height:80px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
-.vcard-type{font-size:9.5px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
-.vcard-name{font-weight:700;font-size:14px;color:var(--dark);margin-bottom:2px}
-.vcard-loc{font-size:10.5px;color:var(--muted);margin-bottom:6px}
-.vcard-tags{display:flex;gap:4px;flex-wrap:wrap}
-.vtag{background:var(--bg);color:var(--mid);font-size:9.5px;padding:2px 6px;border-radius:5px;font-weight:500}
-.vcard-right{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end}
-.vcard-rating{font-size:10px;color:#F59E0B;font-weight:700;margin-bottom:3px}
-.vcard-price{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:var(--primary)}
-.vcard-mo{font-size:9.5px;color:var(--muted)}
-.vcard-cta{background:var(--primary);color:white;border:none;border-radius:7px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px;transition:all .2s;font-family:'Inter',sans-serif}
-.vcard-cta:hover{background:var(--primary-dark)}
+/* Testimonial */
+.quote-card{background:var(--indigo); color:var(--paper); border-radius:16px; padding:26px;}
+.quote-card p{font-family:var(--font-display); font-size:18px; line-height:1.5;}
+.quote-by{margin-top:14px; font-size:13px; color:#c9d3e6; font-family:var(--font-mono);}
 
-/* ── MAP SECTION ── */
-.map-wrap{margin:16px}
-.map-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border)}
-#mapContainer{height:200px;background:#E8EEF4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;transition:all .2s;position:relative}
-#mapContainer:hover{background:#DDE6EF}
-#mapEmbed{width:100%;height:100%;border:none;display:none}
-.map-placeholder-content{display:flex;flex-direction:column;align-items:center;gap:8px}
-.map-filters{padding:12px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.map-filters::-webkit-scrollbar{display:none}
-.mftag{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:11px;font-weight:500;color:var(--mid);white-space:nowrap;cursor:pointer;flex-shrink:0;transition:all .18s}
-.mftag:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+/* Footer */
+footer{background:var(--indigo); color:var(--paper); margin-top:60px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; padding:50px 0 24px;}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-grid h4{color:var(--paper); font-family:var(--font-mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px;}
+.footer-grid a{display:block; font-size:14px; color:#cfd7e8; margin-bottom:9px;}
+.footer-bottom{border-top:1px solid rgba(251,244,230,.15); padding:18px 0; font-size:12.5px; color:#9fb0cc; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
 
-/* ── CALCULATOR ── */
-.calc-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 16px 4px;border:1px solid var(--border)}
-.calc-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:14px}
-.calc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
-.calc-lbl{font-size:12.5px;color:var(--mid)}
-.calc-inp{border:1.5px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12.5px;font-family:'Inter',sans-serif;color:var(--dark);outline:none;width:100px;text-align:right;transition:border .18s;background:var(--bg2)}
-.calc-inp:focus{border-color:var(--primary);background:white}
-.calc-div{border:none;border-top:1px dashed var(--border);margin:10px 0}
-.calc-total{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.calc-total-lbl{font-size:13px;font-weight:700;color:var(--dark)}
-.calc-total-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--primary)}
-.calc-action{width:100%;background:var(--accent);color:white;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.2px}
-.calc-action:hover{background:#EA6B0A;box-shadow:0 2px 8px rgba(249,115,22,.3)}
+/* WhatsApp floating */
+.wa-float{
+  position:fixed; bottom:22px; right:22px; z-index:200; background:#1f8a56; color:#fff; width:56px; height:56px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,.25); border:none;
+}
+@media(max-width:760px){.wa-float{bottom:16px; right:16px; width:50px;height:50px;}}
 
-/* ── SERVICES ── */
-.svc-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.svc-scroll::-webkit-scrollbar{display:none}
-.svc-card{flex-shrink:0;width:92px;background:white;border-radius:12px;box-shadow:var(--shadow);padding:13px 9px;text-align:center;cursor:pointer;transition:all .2s;border:1px solid var(--border)}
-.svc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(26,86,219,.2)}
-.svc-icon{font-size:26px;margin-bottom:5px}
-.svc-name{font-size:10px;font-weight:600;color:var(--mid);line-height:1.3}
+/* ============ PAGE LAYOUTS ============ */
+.page{position:relative; z-index:1;}
+.page-header{background:var(--paper-2); border-bottom:1.5px solid var(--line); padding:34px 0;}
+.breadcrumb{font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:6px;}
 
-/* ── TRUST ── */
-.trust-scroll{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:3px 0 6px}
-.trust-scroll::-webkit-scrollbar{display:none}
-.trust-card{flex-shrink:0;background:white;border-radius:12px;box-shadow:var(--shadow);padding:13px 11px;text-align:center;min-width:100px;border:1px solid var(--border)}
-.trust-icon{font-size:22px;margin-bottom:5px}
-.trust-title{font-size:11px;font-weight:700;color:var(--dark);margin-bottom:2px}
-.trust-sub{font-size:9.5px;color:var(--muted)}
+/* Search page */
+.search-layout{display:grid; grid-template-columns:270px 1fr; gap:28px; align-items:flex-start; padding:32px 0;}
+@media (max-width:860px){.search-layout{grid-template-columns:1fr;}}
+.filters{position:sticky; top:80px; display:flex; flex-direction:column; gap:20px;}
+.filter-group{border-bottom:1px dashed var(--line); padding-bottom:16px;}
+.filter-group h4{font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--indigo); margin-bottom:10px;}
+.chip-set{display:flex; flex-wrap:wrap; gap:7px;}
+.chip{border:1.5px solid var(--line); background:#fff; padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; color:var(--muted);}
+.chip.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+.checkbox-row{display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:8px;}
+.map-placeholder{
+  height:340px; border-radius:16px; border:1.5px dashed var(--line); background:
+    repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 10px, var(--paper) 10px, var(--paper) 20px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--muted); text-align:center;
+}
+.pin{position:absolute; }
 
-/* ── OWNER BANNER ── */
-.owner-banner{margin:16px;background:linear-gradient(135deg,#F97316,#FB923C);border-radius:var(--radius);padding:18px;display:flex;align-items:center;gap:12px}
-.owner-emoji{font-size:44px;flex-shrink:0}
-.owner-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:white;margin-bottom:3px}
-.owner-sub{font-size:11.5px;color:rgba(255,255,255,.85);line-height:1.4;margin-bottom:11px}
-.owner-cta{background:white;color:var(--accent);border:none;border-radius:9px;padding:9px 16px;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
-.owner-cta:hover{transform:scale(1.03)}
+/* Compare tray */
+.compare-tray{position:fixed; left:0; right:0; bottom:0; background:var(--indigo); color:#fff; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; z-index:150; box-shadow:0 -8px 20px rgba(0,0,0,.15);}
+.compare-tray .cmp-items{display:flex; gap:10px; flex-wrap:wrap; font-family:var(--font-mono); font-size:12.5px;}
+.compare-tray .cmp-items span{background:rgba(255,255,255,.12); padding:5px 10px; border-radius:999px;}
 
-/* ── BOTTOM NAV ── */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 12px;z-index:200;box-shadow:0 -2px 12px rgba(17,24,39,.06)}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--light);font-size:9.5px;font-weight:600;min-width:52px;transition:color .18s;user-select:none}
-.nav-item.active{color:var(--primary)}
-.nav-item svg{width:21px;height:21px}
-.nav-active-bar{width:4px;height:4px;background:var(--primary);border-radius:2px;margin-bottom:-2px}
+/* Property details */
+.pd-layout{display:grid; grid-template-columns:1.6fr 1fr; gap:32px; align-items:flex-start;}
+@media (max-width:900px){.pd-layout{grid-template-columns:1fr;}}
+.gallery-main{height:360px; border-radius:16px; background:linear-gradient(135deg,var(--paper-2),var(--line-soft)); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+.gallery-thumbs{display:flex; gap:10px; margin-top:10px;}
+.gallery-thumbs div{flex:1; height:66px; border-radius:8px; background:var(--paper-2); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;}
+.facility-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+@media (max-width:600px){.facility-grid{grid-template-columns:repeat(2,1fr);}}
+.facility-item{display:flex; align-items:center; gap:8px; font-size:13.5px; padding:10px; background:var(--paper-2); border-radius:10px;}
+.sticky-apply{position:sticky; top:80px; display:flex; flex-direction:column; gap:14px;}
+.landlord-mini{display:flex; gap:12px; align-items:center;}
+.avatar{width:46px; height:46px; border-radius:50%; background:var(--indigo); color:var(--paper); display:flex; align-items:center; justify-content:center; font-weight:700; font-family:var(--font-mono); flex-shrink:0;}
+.rating-stars{color:var(--marigold-2); font-size:13.5px;}
 
-/* ── OVERLAY / MODAL ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
-.overlay.open{opacity:1;pointer-events:all}
-.modal{background:white;border-radius:22px 22px 0 0;padding:20px 16px 36px;width:100%;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);max-height:88vh;overflow-y:auto}
-.overlay.open .modal{transform:translateY(0)}
-.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px}
-.modal-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--dark);margin-bottom:14px}
-.modal-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.5}
-.m-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;color:var(--dark);margin-bottom:9px;transition:border .18s;background:var(--bg2)}
-.m-input:focus{border-color:var(--primary);background:white}
-.m-input::placeholder{color:var(--light)}
-.m-select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;color:var(--mid);background:var(--bg2);margin-bottom:9px;appearance:none;cursor:pointer}
-.m-select:focus{border-color:var(--primary)}
-.m-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.m-chip-group{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
-.m-chip{background:var(--bg);border:1.5px solid var(--border);border-radius:50px;padding:6px 13px;font-size:12.5px;font-weight:500;color:var(--mid);cursor:pointer;transition:all .18s;user-select:none}
-.m-chip.sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
-.m-lbl{font-size:12px;font-weight:600;color:var(--mid);margin-bottom:7px}
-.m-btn{width:100%;background:var(--primary);color:white;border:none;border-radius:11px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;margin-top:2px}
-.m-btn:hover{background:var(--primary-dark);box-shadow:0 3px 10px rgba(26,86,219,.3)}
-.m-divider{text-align:center;font-size:12px;color:var(--light);margin:12px 0;position:relative}
-.m-divider::before,.m-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border)}
-.m-divider::before{left:0}.m-divider::after{right:0}
-.g-btn{width:100%;background:white;border:1.5px solid var(--border);border-radius:11px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--dark);transition:all .2s;font-family:'Inter',sans-serif}
-.g-btn:hover{border-color:var(--primary-mid);background:var(--bg2)}
-.g-logo{width:18px;height:18px;background:linear-gradient(135deg,#4285F4,#EA4335);border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:800}
+/* Tabs */
+.tabs{display:flex; gap:4px; border-bottom:1.5px solid var(--line); margin-bottom:22px; overflow-x:auto;}
+.tab-btn{padding:11px 18px; font-weight:700; font-size:14px; color:var(--muted); border-bottom:3px solid transparent; white-space:nowrap; background:transparent; border-top:none;border-left:none;border-right:none;}
+.tab-btn.active{color:var(--indigo); border-bottom-color:var(--brick);}
 
-/* DETAIL */
-.det-img{width:100%;height:155px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:13px}
-.det-price-box{background:var(--primary-soft);border-radius:11px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.det-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:900;color:var(--primary)}
-.det-mo{font-size:10px;color:var(--muted);font-weight:500}
-.det-dep{font-size:12px;color:var(--mid);font-weight:500}
-.det-feats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
-.det-feat{background:var(--bg);color:var(--mid);border-radius:7px;font-size:11.5px;padding:4px 9px;font-weight:500}
-.owner-box{background:var(--bg);border-radius:11px;padding:11px;display:flex;align-items:center;gap:11px;margin-bottom:15px}
-.owner-av{width:42px;height:42px;background:var(--primary-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.owner-name{font-weight:700;font-size:13.5px;color:var(--dark)}
-.owner-badge{font-size:11px;color:var(--success);font-weight:600}
-.ctact-row{display:flex;gap:9px;margin-bottom:9px}
-.ctact-btn{flex:1;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
-.ctact-call{background:var(--primary);color:white}
-.ctact-call:hover{background:var(--primary-dark)}
-.ctact-chat{background:var(--bg);color:var(--dark);border:1.5px solid var(--border)}
-.ctact-chat:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+/* Dashboard */
+.dash-layout{display:grid; grid-template-columns:230px 1fr; gap:28px; align-items:flex-start;}
+@media (max-width:860px){.dash-layout{grid-template-columns:1fr;}}
+.dash-nav{display:flex; flex-direction:column; gap:4px; position:sticky; top:80px;}
+.dash-nav button{text-align:left; padding:11px 14px; border-radius:10px; background:transparent; border:none; font-weight:600; font-size:14px; color:var(--indigo); display:flex; gap:9px; align-items:center;}
+.dash-nav button.active{background:var(--indigo); color:var(--paper);}
+.dash-nav button:hover:not(.active){background:var(--paper-2);}
+.stat-card{padding:18px; display:flex; flex-direction:column; gap:6px;}
+.stat-card b{font-family:var(--font-mono); font-size:26px; color:var(--indigo);}
+.stat-card span{font-size:12.5px; color:var(--muted);}
+.status-pill{font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; font-family:var(--font-mono); text-transform:uppercase;}
+.status-pending{background:#FCEBD0; color:#8a5a10;}
+.status-accepted{background:#DCF0E4; color:var(--teal);}
+.status-rejected{background:#FBE2DA; color:var(--brick-2);}
+.status-resolved{background:#DCF0E4; color:var(--teal);}
+.status-open{background:#FCEBD0; color:#8a5a10;}
 
-/* ── TOAST ── */
-.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--dark);color:white;padding:11px 20px;border-radius:50px;font-size:12.5px;font-weight:600;opacity:0;transition:all .28s;z-index:500;white-space:nowrap;pointer-events:none;max-width:85%;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.toast.success{background:var(--success)}
-.toast.error{background:#DC2626}
+table{width:100%; border-collapse:collapse; font-size:13.8px;}
+th{text-align:left; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--muted); padding:10px 8px; border-bottom:1.5px solid var(--line);}
+td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle;}
+.app-row{display:flex; gap:14px; align-items:center; padding:16px; border:1.5px solid var(--line); border-radius:12px; background:#fff; margin-bottom:12px; flex-wrap:wrap;}
 
-/* ── BG PRESETS ── */
-.bg-green{background:linear-gradient(135deg,#ECFDF5,#A7F3D0)}
-.bg-blue{background:linear-gradient(135deg,#EFF6FF,#BFDBFE)}
-.bg-orange{background:linear-gradient(135deg,#FFF7ED,#FED7AA)}
-.bg-pink{background:linear-gradient(135deg,#FDF2F8,#FBCFE8)}
-.bg-indigo{background:linear-gradient(135deg,#EEF2FF,#C7D2FE)}
-.bg-teal{background:linear-gradient(135deg,#F0FDFA,#99F6E4)}
+/* Forms */
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr;}}
+.form-grid .full{grid-column:1/-1;}
+.upload-box{border:1.5px dashed var(--line); border-radius:12px; padding:24px; text-align:center; background:var(--paper-2); color:var(--muted); font-size:13.5px;}
+.pill-select{display:flex; gap:8px; flex-wrap:wrap;}
+.pill-select label{border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer; background:#fff;}
+.pill-select input{display:none;}
+.pill-select input:checked + span{color:var(--teal);}
+.pill-select label:has(input:checked){border-color:var(--teal); background:#EAF6F3;}
 
-/* ── RESULTS ── */
-#searchResults{display:none;padding:14px 16px 0}
-#searchResults .sec-row{margin-bottom:10px}
-.results-count{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
+/* Auth */
+.auth-wrap{max-width:440px; margin:0 auto; padding:50px 24px;}
+.role-card{border:1.5px solid var(--line); border-radius:14px; padding:18px; display:flex; gap:14px; align-items:flex-start; cursor:pointer; background:#fff;}
+.role-card.selected{border-color:var(--teal); background:#EAF6F3;}
+
+/* Payments / Agreement */
+.receipt{background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:24px; font-family:var(--font-mono); font-size:13.5px;}
+.receipt-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--line);}
+.receipt-row.total{font-weight:700; font-size:16px; color:var(--indigo); border-bottom:none;}
+.agreement-paper{background:#fff; border:1.5px solid var(--line); border-radius:4px; padding:40px; font-family:'IBM Plex Mono',monospace; font-size:13px; line-height:1.9; box-shadow:var(--shadow); position:relative;}
+.agreement-paper h3{text-align:center; font-family:var(--font-display); border-bottom:2px solid var(--indigo); padding-bottom:12px; margin-bottom:20px;}
+.wm{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.06; font-size:80px; font-weight:800; transform:rotate(-25deg); pointer-events:none; font-family:var(--font-display); color:var(--indigo);}
+
+/* Reviews */
+.review-card{padding:18px; display:flex; gap:14px;}
+.refund-calc{background:var(--paper-2); border-radius:14px; padding:22px;}
+.range-out{font-family:var(--font-mono); font-weight:700; color:var(--indigo);}
+
+/* Complaints */
+.complaint-item{border-left:3px solid var(--marigold); padding:14px 16px; background:#fff; border-radius:0 10px 10px 0; margin-bottom:12px; border:1.5px solid var(--line); border-left-width:4px;}
+
+/* FAQ */
+.faq-item{border-bottom:1.5px dashed var(--line); padding:16px 0;}
+.faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; font-size:15.5px; color:var(--indigo);}
+.faq-a{max-height:0; overflow:hidden; transition:.25s; color:var(--muted); font-size:14.5px; line-height:1.6;}
+.faq-item.open .faq-a{max-height:300px; margin-top:10px;}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+
+/* Notif dropdown */
+.notif-wrap{position:relative;}
+.notif-dot{position:absolute; top:6px; right:6px; width:8px; height:8px; background:var(--brick); border-radius:50%; border:1.5px solid var(--paper);}
+.notif-panel{position:absolute; right:0; top:48px; width:320px; background:#fff; border:1.5px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:8px; z-index:200;}
+.notif-row{padding:11px; border-radius:10px; font-size:13px;}
+.notif-row:hover{background:var(--paper-2);}
+.notif-row .t{color:var(--muted); font-size:11px; font-family:var(--font-mono);}
+
+/* Toast */
+#toast{position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-20px); background:var(--indigo); color:var(--paper); padding:13px 22px; border-radius:12px; font-weight:600; font-size:14px; z-index:400; opacity:0; pointer-events:none; transition:.25s; box-shadow:var(--shadow); display:flex; align-items:center; gap:8px;}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* misc */
+.muted{color:var(--muted);}
+.center{text-align:center;}
+.flex{display:flex;}
+.gap8{gap:8px;} .gap12{gap:12px;} .gap16{gap:16px;}
+.mt8{margin-top:8px;} .mt16{margin-top:16px;} .mt24{margin-top:24px;} .mt32{margin-top:32px;}
+.small{font-size:12.5px;}
+.between{justify-content:space-between; align-items:center;}
+.wrap{flex-wrap:wrap;}
+.pill-lang{}
+::selection{background:var(--marigold); color:var(--indigo);}
+:focus-visible{outline:2.5px solid var(--teal); outline-offset:2px;}
 </style>
 </head>
 <body>
 
-<header>
-  <a class="logo" href="#">
-    <div class="logo-icon">🏠</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 8.6a5.4 5.4 0 0 0-9.2-3.7L12 5.5l-.6-.6A5.4 5.4 0 1 0 3.2 12.5L12 21l8.8-8.5c1-1 1.5-2.3 1.5-3.6"/></symbol>
+  <symbol id="ic-bed" viewBox="0 0 24 24"><path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6"/><path d="M2 18v2M22 18v2"/><path d="M4 10V7a2 2 0 0 1 2-2h5v5"/></symbol>
+  <symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5.5 12.5a11 11 0 0 1 13 0"/><path d="M9 16.2a6 6 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+  <symbol id="ic-water" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13z"/></symbol>
+  <symbol id="ic-park" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="10" rx="1.5"/><path d="M7 9V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V9"/></symbol>
+  <symbol id="ic-lift" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1.5"/><path d="M11 8l-2 3h6l-2-3M9 17l2 3 2-3"/></symbol>
+  <symbol id="ic-security" viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6L12 2z"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 4h16v13H8l-4 4V4z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></symbol>
+  <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="ic-money" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 6v0M18 18v0"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6.5 8-6.5s6.5 2 8 6.5"/></symbol>
+  <symbol id="ic-compare" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18"/><path d="M5 8l-3 3 3 3M19 8l3 3-3 3"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.3 4.9 1.4 7-6.1-3.6L5.9 21.2l1.4-7L2 9.3l7-.8L12 2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 2L2 21h20L12 2z"/><path d="M12 9v5M12 17v.01"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<div id="toast"></div>
+
+<!-- ============ TOPBAR ============ -->
+<div id="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="showPage('home')">
+      <div class="brand-mark"><svg class="icon" style="stroke:#FBF4E6; width:20px;height:20px;"><use href="#ic-pin"/></svg></div>
+      <div>
+        <div class="brand-name">Homesathi</div>
+        <div class="brand-tag" data-en="Ghar dhoondo, bharose ke saath" data-hi="घर ढूंढो, भरोसे के साथ">Ghar dhoondo, bharose ke saath</div>
+      </div>
+    </div>
+    <nav class="navlinks" id="navlinks">
+      <button class="navlink" data-page="home" onclick="showPage('home')" data-en="Home" data-hi="होम">Home</button>
+      <button class="navlink" data-page="search" onclick="showPage('search')" data-en="Search" data-hi="खोजें">Search</button>
+      <button class="navlink" data-page="tenant-dashboard" onclick="showPage('tenant-dashboard')" data-en="Tenant Dashboard" data-hi="किरायेदार">Tenant Dashboard</button>
+      <button class="navlink" data-page="landlord-dashboard" onclick="showPage('landlord-dashboard')" data-en="Landlord Dashboard" data-hi="मकान मालिक">Landlord Dashboard</button>
+      <button class="navlink" data-page="about" onclick="showPage('about')" data-en="About" data-hi="हमारे बारे में">About</button>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="lang-hi" onclick="setLang('hi')">हिं</button>
+      </div>
+      <div class="notif-wrap">
+        <button class="btn btn-ghost btn-sm" onclick="toggleNotif()" aria-label="Notifications" style="padding:9px;">
+          <svg class="icon" style="width:19px;height:19px;"><use href="#ic-bell"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="notif-panel hidden" id="notifPanel">
+          <div class="notif-row"><b data-en="Application accepted" data-hi="आवेदन स्वीकृत">Application accepted</b><div>Green Valley PG accepted your application.</div><div class="t">2 hours ago</div></div>
+          <div class="notif-row"><b>Payment received ✓</b><div>₹8,500 token amount confirmed via UPI.</div><div class="t">Yesterday</div></div>
+          <div class="notif-row"><b>Agreement ready</b><div>Your rent agreement PDF is ready to download.</div><div class="t">Yesterday</div></div>
+          <div class="notif-row"><b>Complaint update</b><div>Water leakage issue marked as resolved.</div><div class="t">2 days ago</div></div>
+        </div>
+      </div>
+      <button class="btn btn-dark btn-sm" onclick="showPage('auth')" data-en="Login / Register" data-hi="लॉगिन / रजिस्टर">Login / Register</button>
+      <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+        <svg class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden" style="padding:10px 24px 16px; display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--line);">
+    <button class="navlink" onclick="showPage('home')">Home</button>
+    <button class="navlink" onclick="showPage('search')">Search</button>
+    <button class="navlink" onclick="showPage('tenant-dashboard')">Tenant Dashboard</button>
+    <button class="navlink" onclick="showPage('landlord-dashboard')">Landlord Dashboard</button>
+    <button class="navlink" onclick="showPage('about')">About</button>
+    <button class="navlink" onclick="showPage('faq')">FAQ</button>
+    <button class="navlink" onclick="showPage('contact')">Contact</button>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<main class="page" id="page-home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow" data-en="15,400+ verified listings across India" data-hi="भारत भर में 15,400+ सत्यापित लिस्टिंग">15,400+ verified listings across India</div>
+        <h1 class="mt8">Find a home your <em>landlord actually replies to.</em></h1>
+        <p class="hero-sub" data-en="Search rooms, PGs, flats and houses by budget, area and colony. Apply directly, no brokerage calls, no runaround." data-hi="बजट, इलाके और कॉलोनी के अनुसार कमरे, पीजी, फ्लैट और घर खोजें। सीधे आवेदन करें, कोई ब्रोकरेज कॉल नहीं।">Search rooms, PGs, flats and houses by budget, area and colony. Apply directly, no brokerage calls, no runaround.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>15,400+</b><span>Verified listings</span></div>
+          <div class="hero-stat"><b>820+</b><span>Colonies covered</span></div>
+          <div class="hero-stat"><b>₹0</b><span>Brokerage on Homesathi</span></div>
+          <div class="hero-stat"><b>4.7★</b><span>Average tenant rating</span></div>
+        </div>
+        <div class="search-widget">
+          <div class="field">
+            <label>Location / Colony</label>
+            <input id="hs-loc" type="text" placeholder="e.g. Indiranagar, Bengaluru">
+          </div>
+          <div class="field">
+            <label>Property type</label>
+            <select id="hs-type"><option>Any type</option><option>PG</option><option>Flat</option><option>Independent House</option><option>Room</option></select>
+          </div>
+          <div class="field">
+            <label>Budget (₹/month)</label>
+            <select id="hs-budget"><option>Any budget</option><option>Under 8,000</option><option>8,000 - 15,000</option><option>15,000 - 25,000</option><option>25,000+</option></select>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('search')" style="align-self:end;"><svg class="icon" style="width:17px;height:17px;stroke:var(--indigo)"><use href="#ic-search"/></svg><span data-en="Search" data-hi="खोजें">Search</span></button>
+        </div>
+        <div class="flex gap12 mt16" style="align-items:center;">
+          <span class="small muted" data-en="Popular:" data-hi="लोकप्रिय:">Popular:</span>
+          <button class="chip" onclick="quickSearch('PG for girls')">PG for girls</button>
+          <button class="chip" onclick="quickSearch('Family flat')">Family flat</button>
+          <button class="chip" onclick="quickSearch('Bachelor room')">Bachelor room</button>
+          <button class="chip" onclick="quickSearch('Verified only')">Verified only</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-art-head">
+          <h4>Homesathi Passbook</h4>
+          <div class="stamp sm"><svg viewBox="0 0 60 60"><circle class="ring-circle" cx="30" cy="30" r="27"/><circle class="ring-circle2" cx="30" cy="30" r="21"/><path class="check" d="M20 31l7 7 14-16"/></svg></div>
+        </div>
+        <div class="passbook-line"><span>Listing</span><span>2BHK, Kothrud, Pune</span></div>
+        <div class="passbook-line"><span>Rent / month</span><span>₹18,500</span></div>
+        <div class="passbook-line"><span>Status</span><span style="color:#8BE3B8">Verified ✓</span></div>
+        <div class="passbook-line"><span>Application</span><span style="color:#F2C879">Under review</span></div>
+        <div class="passbook-line"><span>Agreement</span><span>Auto-generated on payment</span></div>
+        <div class="passbook-line"><span>Refund policy</span><span>Pro-rata by days stayed</span></div>
+        <div class="mt24" style="background:rgba(251,244,230,.08); border-radius:10px; padding:14px;">
+          <div class="small" style="color:#cfd7e8;">"Homesathi found me a verified PG in Koramangala in 2 days. The agreement PDF was ready the same evening I paid."</div>
+          <div class="small mono mt8" style="color:#8fa3c9;">— Ritika S., Bengaluru</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid grid-4">
+        <div class="card pad flex gap12" style="align-items:center;"><svg class="icon" style="width:26px;height:26px;color:var(--teal)"><use href="#ic-security"/></svg><div><b style="display:block;font-size:14px;">Aadhaar-checked tenants</b><span class="small muted">Optional ID verification</span></div></div>
+        <div class="card pad flex gap12" style="align-items:center;"><div class="stamp sm teal"><svg viewBox="0 0 60 60"><circle class="ring-circle" cx="30" cy="30" r="27"/><path class="check" d="M20 31l7 7 14-16"/></svg></div><div><b style="display:block;font-size:14px;">Verified listings</b><span class="small muted">Physically checked by our team</span></div></div>
+        <div class="card pad flex gap12" style="align-items:center;"><svg class="icon" style="width:26px;height:26px;color:var(--teal)"><use href="#ic-doc"/></svg><div><b style="display:block;font-size:14px;">Instant e-agreement</b><span class="small muted">Legally worded PDF, minutes after payment</span></div></div>
+        <div class="card pad flex gap12" style="align-items:center;"><svg class="icon" style="width:26px;height:26px;color:var(--teal)"><use href="#ic-money"/></svg><div><b style="display:block;font-size:14px;">Fair refund policy</b><span class="small muted">Pro-rata refunds, no fine print</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Fresh on Homesathi</div>
+          <h2>Featured listings near you</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showPage('search')">See all listings</button>
+      </div>
+      <div class="grid grid-3" id="home-listings"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="background:var(--paper-2); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line);">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">Simple, transparent, direct</div><h2>How Homesathi works</h2></div></div>
+      <div class="grid grid-4">
+        <div class="card pad step-card"><span class="step-num">01</span><h4 class="mt8" style="font-size:16.5px;">Tell us your budget</h4><p class="small muted mt8">Pick your city, colony, budget and property type — bachelor, family, PG or flat.</p></div>
+        <div class="card pad step-card"><span class="step-num">02</span><h4 class="mt8" style="font-size:16.5px;">Apply directly</h4><p class="small muted mt8">No broker in between. Send your details straight to the landlord in one tap.</p></div>
+        <div class="card pad step-card"><span class="step-num">03</span><h4 class="mt8" style="font-size:16.5px;">Get accepted & pay securely</h4><p class="small muted mt8">Landlord reviews and accepts. Pay the token/deposit through our secure gateway.</p></div>
+        <div class="card pad step-card"><span class="step-num">04</span><h4 class="mt8" style="font-size:16.5px;">Move in with an agreement</h4><p class="small muted mt8">A rent agreement PDF is generated automatically for your tenancy period.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR LANDLORDS -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center; gap:40px;">
+        <div>
+          <div class="eyebrow">For landlords</div>
+          <h2 class="mt8" style="font-size:30px;">List your property in 10 minutes. Screen tenants without the phone calls.</h2>
+          <p class="muted mt16">Add price, facilities, photos and videos once. Get applications with verified tenant details, accept or reject with one click, and keep a full rent history — all from your dashboard.</p>
+          <div class="flex gap12 mt24 wrap">
+            <button class="btn btn-primary" onclick="showPage('add-property')">List a property free</button>
+            <button class="btn btn-outline" onclick="showPage('landlord-dashboard')">See landlord dashboard</button>
+          </div>
+        </div>
+        <div class="quote-card">
+          <p>"I used to waste weekends showing my flat to random people. On Homesathi I only meet tenants who've already applied with full details."</p>
+          <div class="quote-by">— Manoj T., Landlord, Andheri West, Mumbai</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" style="background:var(--indigo);">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow" style="color:#F2C879;">What tenants say</div><h2 style="color:var(--paper);">Loved across the country</h2></div></div>
+      <div class="grid grid-3">
+        <div class="card pad"><div class="rating-stars">★★★★★</div><p class="mt8" style="font-size:14.5px;">"Filtered by 'bachelor allowed' and 'verified only' — found my PG in Sector 62, Noida within a day."</p><div class="small muted mt16">Aakash P. · Noida</div></div>
+        <div class="card pad"><div class="rating-stars">★★★★★</div><p class="mt8" style="font-size:14.5px;">"Got a partial refund within a week when I had to leave early. No arguments, just the days-stayed calculation."</p><div class="small muted mt16">Fatima R. · Hyderabad</div></div>
+        <div class="card pad"><div class="rating-stars">★★★★☆</div><p class="mt8" style="font-size:14.5px;">"The in-app chat with my landlord saved me so many calls before I even moved in."</p><div class="small muted mt16">Devendra K. · Pune</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section center">
+    <div class="container">
+      <div class="stamp" style="width:76px;height:76px; margin:0 auto;"><svg viewBox="0 0 60 60"><circle class="ring-circle" cx="30" cy="30" r="27"/><circle class="ring-circle2" cx="30" cy="30" r="21"/><path class="check" d="M20 31l7 7 14-16"/></svg></div>
+      <h2 class="mt16" style="font-size:30px;">Trust, stamped on every listing.</h2>
+      <p class="muted mt8">Every verified badge on Homesathi means our team has physically checked the property.</p>
+      <div class="flex gap12 center mt24" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="showPage('search')">Start searching</button>
+        <button class="btn btn-outline" onclick="showPage('auth')">Create free account</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SEARCH RESULTS ============ -->
+<main class="page hidden" id="page-search">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">Home / Search</div>
+      <h2 style="font-size:26px;">Rooms, PGs, flats & houses <span id="search-count" class="muted" style="font-family:var(--font-mono); font-size:15px;"></span></h2>
+      <div class="search-widget" style="margin-top:16px;">
+        <div class="field"><label>Location / Colony</label><input id="s-loc" type="text" placeholder="Area, colony or landmark" oninput="applyFilters()"></div>
+        <div class="field"><label>Property type</label><select id="s-type" onchange="applyFilters()"><option value="">Any type</option><option>PG</option><option>Flat</option><option>Independent House</option><option>Room</option></select></div>
+        <div class="field"><label>Sort by</label><select id="s-sort" onchange="applyFilters()"><option value="relevance">Relevance</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="new">Newest first</option></select></div>
+        <button class="btn btn-primary" onclick="applyFilters()" style="align-self:end;">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container search-layout">
+    <aside class="filters">
+      <div class="card pad">
+        <div class="filter-group">
+          <h4>Budget (₹/month)</h4>
+          <input type="range" id="s-budget" min="3000" max="60000" step="1000" value="60000" oninput="document.getElementById('budgetOut').textContent='₹'+Number(this.value).toLocaleString('en-IN'); applyFilters()" style="width:100%;">
+          <div class="small muted between flex mt8"><span>₹3,000</span><span class="range-out" id="budgetOut">₹60,000</span></div>
+        </div>
+        <div class="filter-group">
+          <h4>Room / occupancy</h4>
+          <div class="chip-set">
+            <button class="chip" data-filter="bachelor" onclick="toggleChip(this,'occupancy','bachelor')">Bachelor</button>
+            <button class="chip" data-filter="family" onclick="toggleChip(this,'occupancy','family')">Family</button>
+            <button class="chip" data-filter="girls" onclick="toggleChip(this,'occupancy','girls')">Girls only</button>
+            <button class="chip" data-filter="anyone" onclick="toggleChip(this,'occupancy','anyone')">Anyone</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Furnishing</h4>
+          <div class="chip-set">
+            <button class="chip" onclick="toggleChip(this,'furnish','furnished')">Furnished</button>
+            <button class="chip" onclick="toggleChip(this,'furnish','semi')">Semi-furnished</button>
+            <button class="chip" onclick="toggleChip(this,'furnish','unfurnished')">Unfurnished</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Preferences</h4>
+          <label class="checkbox-row"><input type="checkbox" id="f-verified" onchange="applyFilters()"> Verified listing only</label>
+          <label class="checkbox-row"><input type="checkbox" id="f-available" onchange="applyFilters()"> Available now</label>
+          <label class="checkbox-row"><input type="checkbox" id="f-pets" onchange="applyFilters()"> Pet friendly</label>
+        </div>
+        <div class="filter-group" style="border-bottom:none; padding-bottom:0;">
+          <h4>Map view</h4>
+          <div class="map-placeholder" style="height:150px;">
+            <svg class="icon" style="width:26px;height:26px;"><use href="#ic-pin"/></svg>
+            <span class="small">Map-based location search</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block mt16" onclick="resetFilters()">Reset filters</button>
+      </div>
+    </aside>
+
     <div>
-      <div class="logo-name">HomeSathi</div>
-      <div class="logo-tag">India's Smart Rental Platform</div>
+      <div class="grid grid-3" id="search-listings"></div>
     </div>
-  </a>
-  <div class="header-right">
-    <div class="notify-btn" onclick="showToast('No new notifications','')">🔔<span class="notify-dot"></span></div>
-    <button class="login-btn" onclick="openModal('authModal')">Login</button>
   </div>
-</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-pill"><span class="pulse"></span>Trusted by 2L+ tenants across India</div>
-  <h1>Find your <em>perfect home</em><br>in any Indian city</h1>
-  <p class="hero-sub">Verified owners · Real photos · Fair rent · AI-matched homes</p>
+  <div class="container" style="padding-bottom:40px;">
+    <h3 class="mt24" style="font-size:18px;">Recently viewed</h3>
+    <div class="grid grid-4 mt16" id="recent-listings"></div>
+  </div>
 
-  <div class="search-card">
-    <div class="search-label-row">
-      <span class="ai-pill">AI Search</span>
-      <span class="search-hint">Tell AI what you need</span>
+  <div class="compare-tray hidden" id="compareTray">
+    <div class="flex gap12" style="align-items:center;">
+      <svg class="icon" style="stroke:#fff"><use href="#ic-compare"/></svg>
+      <span data-en="Compare properties" data-hi="तुलना करें">Compare properties</span>
+      <div class="cmp-items" id="cmpItems"></div>
     </div>
-    <input class="search-field" type="text" id="mainSearch" placeholder="City, area, landmark... e.g. Gurgaon Sector 62"/>
-    <div class="search-grid">
-      <select class="search-select" id="propType">
-        <option value="">Property type</option>
-        <option>Single Room</option>
-        <option>PG / Hostel</option>
-        <option>1 BHK</option>
-        <option>2 BHK</option>
-        <option>3 BHK</option>
-        <option>Independent Floor</option>
-        <option>Full House</option>
-      </select>
-      <select class="search-select" id="budgetSel">
-        <option value="">Budget</option>
-        <option>Under ₹5,000</option>
-        <option>₹5k – ₹10k</option>
-        <option>₹10k – ₹20k</option>
-        <option>₹20k – ₹30k</option>
-        <option>₹30k+</option>
-      </select>
-      <button class="search-btn" onclick="doSearch()">Search</button>
+    <div class="flex gap12">
+      <button class="btn btn-primary btn-sm" onclick="openCompare()">Compare now</button>
+      <button class="btn btn-ghost btn-sm" style="color:#fff; border-color:rgba(255,255,255,.4);" onclick="clearCompare()">Clear</button>
     </div>
-    <button class="loc-btn" id="locBtn" onclick="getLocation()">📍 Use my current location</button>
-    <div id="locStatus"></div>
   </div>
+</main>
 
-  <div class="stats-row">
-    <div class="stat"><div class="stat-num">50K+</div><div class="stat-lbl">Verified Homes</div></div>
-    <div class="stat"><div class="stat-num">200+</div><div class="stat-lbl">Cities</div></div>
-    <div class="stat"><div class="stat-num">2L+</div><div class="stat-lbl">Happy Tenants</div></div>
-    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-lbl">App Rating</div></div>
-  </div>
-</section>
+<!-- ============ PROPERTY DETAILS ============ -->
+<main class="page hidden" id="page-property">
+  <div class="container" style="padding:26px 24px 60px;">
+    <div class="breadcrumb"><span id="pd-breadcrumb">Home / Search / Property</span></div>
+    <div class="pd-layout mt16">
+      <div>
+        <div class="gallery-main">
+          <div class="badge-top"><span class="badge badge-verified" id="pd-verifiedbadge">✓ Verified</span><span class="badge badge-new">Available now</span></div>
+          <svg class="icon ph-icon"><use href="#ic-bed"/></svg>
+        </div>
+        <div class="gallery-thumbs">
+          <div><svg class="icon"><use href="#ic-bed"/></svg></div>
+          <div><svg class="icon"><use href="#ic-water"/></svg></div>
+          <div><svg class="icon"><use href="#ic-wifi"/></svg></div>
+          <div style="position:relative;"><svg class="icon"><use href="#ic-eye"/></svg><span class="small" style="position:absolute; bottom:2px; right:4px; font-family:var(--font-mono);">▶ video</span></div>
+        </div>
+        <div class="small muted mt8">Photos and videos are watermarked with the Homesathi seal to protect landlord content.</div>
 
-<!-- TYPE CHIPS -->
-<div class="chips-wrap">
-  <div class="chips-lbl">Browse by type</div>
-  <div class="chips-row" id="typeChips">
-    <div class="chip active" onclick="filterByType(this,'Room')">🛏 Room</div>
-    <div class="chip" onclick="filterByType(this,'Shared')">🤝 Shared</div>
-    <div class="chip" onclick="filterByType(this,'PG')">🏢 PG</div>
-    <div class="chip" onclick="filterByType(this,'1BHK')">🏠 1 BHK</div>
-    <div class="chip" onclick="filterByType(this,'2BHK')">🏡 2 BHK</div>
-    <div class="chip" onclick="filterByType(this,'3BHK')">🏘 3 BHK</div>
-    <div class="chip" onclick="filterByType(this,'Floor')">🏗 Floor</div>
-    <div class="chip" onclick="filterByType(this,'Family')">👨‍👩‍👧 Family</div>
-    <div class="chip" onclick="filterByType(this,'Couple')">💑 Couple</div>
-  </div>
-</div>
+        <div class="mt32">
+          <h2 id="pd-title" style="font-size:26px;">2BHK Semi-furnished Flat</h2>
+          <div class="listing-loc mt8"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-pin"/></svg><span id="pd-location">Kothrud, Pune</span></div>
+          <div class="listing-price mt16" id="pd-price">₹18,500 <span>/ month · ₹25,000 deposit</span></div>
+        </div>
 
-<!-- SEARCH RESULTS (shown after search) -->
-<div id="searchResults">
-  <div class="sec-row">
-    <h2 class="sec-title">Search <span>Results</span></h2>
-    <span class="see-all" onclick="clearResults()">✕ Clear</span>
-  </div>
-  <div class="results-count" id="resultsCount"></div>
-  <div class="vlist" id="resultsList"></div>
-</div>
+        <div class="tabs mt24">
+          <button class="tab-btn active" onclick="pdTab(this,'overview')">Overview</button>
+          <button class="tab-btn" onclick="pdTab(this,'facilities')">Facilities</button>
+          <button class="tab-btn" onclick="pdTab(this,'landlord')">Landlord</button>
+          <button class="tab-btn" onclick="pdTab(this,'reviews')">Reviews</button>
+        </div>
+        <div id="pdtab-overview">
+          <p class="muted" id="pd-desc">A well-lit 2BHK on the 3rd floor, close to Kothrud bus depot and Karve Road. Ideal for a small family or working professionals sharing. Society has 24x7 security and covered parking.</p>
+          <div class="grid grid-3 mt24">
+            <div class="card pad center"><div class="mono" style="font-size:20px; color:var(--indigo);">3rd</div><div class="small muted">Floor of 5</div></div>
+            <div class="card pad center"><div class="mono" style="font-size:20px; color:var(--indigo);">950</div><div class="small muted">Sq. ft. carpet area</div></div>
+            <div class="card pad center"><div class="mono" style="font-size:20px; color:var(--indigo);">Family</div><div class="small muted">Preferred tenants</div></div>
+          </div>
+        </div>
+        <div id="pdtab-facilities" class="hidden">
+          <div class="facility-grid">
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-wifi"/></svg> Wi-Fi ready</div>
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-water"/></svg> 24x7 water supply</div>
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-park"/></svg> Covered parking</div>
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-lift"/></svg> Lift access</div>
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-security"/></svg> 24x7 security guard</div>
+            <div class="facility-item"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-bed"/></svg> Semi-furnished</div>
+          </div>
+        </div>
+        <div id="pdtab-landlord" class="hidden">
+          <div class="card pad landlord-mini">
+            <div class="avatar">MT</div>
+            <div>
+              <b>Manoj Tiwari</b> <span class="badge badge-verified" style="margin-left:6px;">✓ Verified landlord</span>
+              <div class="small muted mt8">Responds in ~2 hours · 6 properties listed · Member since 2022</div>
+            </div>
+          </div>
+          <button class="btn btn-teal btn-sm mt16" onclick="openChat()"><svg class="icon" style="width:16px;height:16px;stroke:#fff"><use href="#ic-chat"/></svg> Chat with landlord</button>
+        </div>
+        <div id="pdtab-reviews" class="hidden">
+          <div class="review-card card"><div class="avatar" style="background:var(--teal)">RS</div><div><div class="flex gap8"><b>Ritika S.</b><span class="rating-stars">★★★★★</span></div><p class="small muted mt8">Exactly as shown in photos. Landlord was responsive throughout.</p></div></div>
+        </div>
+      </div>
 
-<!-- FEATURED -->
-<section class="section">
-  <div class="sec-row">
-    <h2 class="sec-title">Featured <span>Homes</span> 🔥</h2>
-    <span class="see-all" onclick="openModal('filterModal')">Filter</span>
-  </div>
-  <div class="h-scroll" id="featuredScroll">
-    <div class="fcard" onclick="openDetail('h1')">
-      <div class="fcard-img bg-green">🏡<span class="fcard-badge">Verified ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
-      <div class="fcard-body">
-        <div class="fcard-top"><span class="fcard-type">2 BHK</span><span class="fcard-rating">★ 4.9</span></div>
-        <div class="fcard-name">Sunshine Apartment</div>
-        <div class="fcard-loc">📍 Dwarka Sec 12, Delhi</div>
-        <div class="fcard-feats"><span class="feat">🅿 Parking</span><span class="feat">🛗 Lift</span><span class="feat">📶 WiFi</span></div>
-        <div class="fcard-price-row"><span class="fcard-price">₹18,000</span><span class="fcard-mo">/mo</span></div>
-        <div class="fcard-dep">Deposit: ₹36,000</div>
+      <div class="sticky-apply">
+        <div class="card pad">
+          <h4 style="font-size:16px;">Apply for this property</h4>
+          <p class="small muted mt8">Send your details directly to the landlord — no fee to apply.</p>
+          <button class="btn btn-primary btn-block mt16" onclick="applyToProperty()" id="applyBtn">Apply now</button>
+          <button class="btn btn-outline btn-block mt8" onclick="toggleFavProperty()" id="favBtn">☆ Save to favorites</button>
+          <button class="btn btn-ghost btn-block mt8" onclick="addToCompareCurrent()">+ Add to compare</button>
+        </div>
+        <div class="card pad">
+          <h4 style="font-size:14px;">Availability calendar</h4>
+          <div class="flex gap8 mt8 wrap">
+            <span class="tag" style="background:#DCF0E4; border-color:var(--teal);">Available: 1 Aug</span>
+          </div>
+        </div>
+        <div class="card pad">
+          <button class="btn btn-ghost btn-block" onclick="reportListing()"><svg class="icon" style="width:16px;height:16px;color:var(--brick)"><use href="#ic-flag"/></svg> Report this listing</button>
+        </div>
       </div>
     </div>
 
-    <div class="fcard" onclick="openDetail('h2')">
-      <div class="fcard-img bg-blue">🏢<span class="fcard-badge prem">Premium</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
-      <div class="fcard-body">
-        <div class="fcard-top"><span class="fcard-type">3 BHK</span><span class="fcard-rating">★ 4.8</span></div>
-        <div class="fcard-name">Green Valley Residency</div>
-        <div class="fcard-loc">📍 Cyber City, Gurgaon</div>
-        <div class="fcard-feats"><span class="feat">❄ AC</span><span class="feat">🍽 Meals</span><span class="feat">🔒 Security</span></div>
-        <div class="fcard-price-row"><span class="fcard-price">₹32,000</span><span class="fcard-mo">/mo</span></div>
-        <div class="fcard-dep">Deposit: ₹64,000</div>
+    <div class="mt32">
+      <h3 style="font-size:18px;">Similar listings nearby</h3>
+      <div class="grid grid-3 mt16" id="similar-listings"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ AUTH ============ -->
+<main class="page hidden" id="page-auth">
+  <div class="auth-wrap">
+    <div class="center">
+      <div class="stamp" style="width:56px;height:56px; margin:0 auto;"><svg viewBox="0 0 60 60"><circle class="ring-circle" cx="30" cy="30" r="27"/><path class="check" d="M20 31l7 7 14-16"/></svg></div>
+      <h2 class="mt16" style="font-size:24px;" id="authTitle">Welcome to Homesathi</h2>
+      <p class="muted small mt8">Register with your mobile number and Gmail ID — takes under a minute.</p>
+    </div>
+    <div class="card pad mt24" id="authStep1">
+      <div class="field"><label>Mobile number</label><input type="tel" placeholder="+91 98xxxxxxxx"></div>
+      <div class="field mt16"><label>Gmail ID</label><input type="email" placeholder="you@gmail.com"></div>
+      <button class="btn btn-primary btn-block mt24" onclick="authNext()">Send OTP & continue</button>
+      <p class="small muted center mt16">By continuing, you agree to Homesathi's Terms and Privacy Policy.</p>
+    </div>
+    <div class="card pad mt24 hidden" id="authStep2">
+      <h4 style="font-size:15px;">I am looking to...</h4>
+      <div class="flex gap12 mt16" style="flex-direction:column;">
+        <div class="role-card" onclick="selectRole(this,'tenant')">
+          <svg class="icon" style="width:24px;height:24px;color:var(--teal)"><use href="#ic-user"/></svg>
+          <div><b>Find a room / PG / flat</b><div class="small muted mt8">I'm a house, room or PG seeker looking to rent.</div></div>
+        </div>
+        <div class="role-card" onclick="selectRole(this,'landlord')">
+          <svg class="icon" style="width:24px;height:24px;color:var(--teal)"><use href="#ic-pin"/></svg>
+          <div><b>List my property</b><div class="small muted mt8">I'm a landlord who wants to rent out a property.</div></div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt24" onclick="finishAuth()">Continue</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ TENANT DASHBOARD ============ -->
+<main class="page hidden" id="page-tenant-dashboard">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">Home / Tenant Dashboard</div>
+      <h2 style="font-size:26px;">Welcome back, Ritika 👋</h2>
+    </div>
+  </div>
+  <div class="container dash-layout" style="padding:28px 24px 60px;">
+    <nav class="dash-nav card pad">
+      <button class="active" onclick="dashTab(this,'t-overview')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-doc"/></svg> Overview</button>
+      <button onclick="dashTab(this,'t-applications')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-check"/></svg> My Applications</button>
+      <button onclick="dashTab(this,'t-favorites')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-heart"/></svg> Favorites</button>
+      <button onclick="dashTab(this,'t-rent')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-money"/></svg> Rent & Invoices</button>
+      <button onclick="dashTab(this,'t-agreements')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-doc"/></svg> Agreements</button>
+      <button onclick="dashTab(this,'t-chat')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-chat"/></svg> Messages</button>
+      <button onclick="dashTab(this,'t-complaints')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-alert"/></svg> Complaints</button>
+      <button onclick="dashTab(this,'t-verify')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-security"/></svg> Verification</button>
+    </nav>
+    <div>
+      <div id="t-overview">
+        <div class="grid grid-4">
+          <div class="card stat-card"><b>3</b><span>Active applications</span></div>
+          <div class="card stat-card"><b>1</b><span>Active tenancy</span></div>
+          <div class="card stat-card"><b>7</b><span>Saved favorites</span></div>
+          <div class="card stat-card"><b>0</b><span>Open complaints</span></div>
+        </div>
+        <h3 class="mt32" style="font-size:17px;">Recently viewed</h3>
+        <div class="grid grid-3 mt16" id="tenant-recent"></div>
+      </div>
+
+      <div id="t-applications" class="hidden">
+        <div class="app-row">
+          <div style="flex:1; min-width:200px;"><b>2BHK Flat, Kothrud, Pune</b><div class="small muted mt8">Applied on 4 Jul 2026 · ₹18,500/mo</div></div>
+          <span class="status-pill status-accepted">Accepted</span>
+          <button class="btn btn-primary btn-sm" onclick="showPage('payments')">Pay token amount</button>
+        </div>
+        <div class="app-row">
+          <div style="flex:1; min-width:200px;"><b>PG for Girls, HSR Layout, Bengaluru</b><div class="small muted mt8">Applied on 9 Jul 2026 · ₹9,800/mo</div></div>
+          <span class="status-pill status-pending">Under review</span>
+          <button class="btn btn-ghost btn-sm" disabled>Awaiting landlord</button>
+        </div>
+        <div class="app-row">
+          <div style="flex:1; min-width:200px;"><b>1RK, Andheri West, Mumbai</b><div class="small muted mt8">Applied on 2 Jul 2026 · ₹14,000/mo</div></div>
+          <span class="status-pill status-rejected">Not selected</span>
+          <button class="btn btn-outline btn-sm" onclick="showPage('search')">Find similar</button>
+        </div>
+      </div>
+
+      <div id="t-favorites" class="hidden">
+        <div class="grid grid-3" id="tenant-favorites"></div>
+      </div>
+
+      <div id="t-rent" class="hidden">
+        <div class="card pad">
+          <div class="flex between"><h4 style="font-size:15px;">Rent history & invoices</h4><span class="badge badge-verified">Auto-generated</span></div>
+          <table class="mt16">
+            <tr><th>Period</th><th>Amount</th><th>Status</th><th>Invoice</th></tr>
+            <tr><td>Jul 2026</td><td class="mono">₹18,500</td><td><span class="status-pill status-accepted">Paid</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Invoice downloaded')">Download</button></td></tr>
+            <tr><td>Jun 2026</td><td class="mono">₹18,500</td><td><span class="status-pill status-accepted">Paid</span></td><td><button class="btn btn-ghost btn-sm" onclick="toast('Invoice downloaded')">Download</button></td></tr>
+            <tr><td>Aug 2026</td><td class="mono">₹18,500</td><td><span class="status-pill status-pending">Due in 14 days</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Reminder set for 1 Aug')">Set reminder</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="t-agreements" class="hidden">
+        <div class="card pad flex between wrap gap12">
+          <div><b>Rent Agreement — 2BHK, Kothrud, Pune</b><div class="small muted mt8">Tenancy: 1 Jul 2026 – 30 Jun 2027</div></div>
+          <button class="btn btn-primary btn-sm" onclick="showPage('agreement')">Preview & download</button>
+        </div>
+      </div>
+
+      <div id="t-chat" class="hidden">
+        <div class="card pad">
+          <div class="flex between"><b>Manoj Tiwari (Landlord)</b><span class="small muted">Kothrud, Pune</span></div>
+          <div class="mt16" style="display:flex; flex-direction:column; gap:10px; max-height:220px; overflow:auto;">
+            <div style="background:var(--paper-2); padding:10px 14px; border-radius:12px; align-self:flex-start; max-width:75%;">Hi, is the flat still available from 1st August?</div>
+            <div style="background:var(--teal); color:#fff; padding:10px 14px; border-radius:12px; align-self:flex-end; max-width:75%;">Yes, it's yours from the 1st. I'll share the society entry pass too.</div>
+          </div>
+          <div class="flex gap8 mt16"><input type="text" placeholder="Type a message..." style="flex:1; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px;"><button class="btn btn-teal btn-sm" onclick="toast('Message sent')">Send</button></div>
+        </div>
+      </div>
+
+      <div id="t-complaints" class="hidden"></div>
+      <div id="t-verify" class="hidden">
+        <div class="card pad">
+          <h4 style="font-size:15px;">Tenant verification</h4>
+          <p class="small muted mt8">Verified tenants get faster acceptance from landlords.</p>
+          <div class="upload-box mt16"><svg class="icon" style="width:22px;height:22px; margin:0 auto;"><use href="#ic-upload"/></svg><div class="mt8">Upload Aadhaar / ID proof (PDF, JPG)</div></div>
+          <button class="btn btn-primary mt16" onclick="toast('Documents submitted for verification')">Submit for verification</button>
+        </div>
       </div>
     </div>
+  </div>
+</main>
 
-    <div class="fcard" onclick="openDetail('h3')">
-      <div class="fcard-img bg-orange">🛏<span class="fcard-badge">Verified ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
-      <div class="fcard-body">
-        <div class="fcard-top"><span class="fcard-type">PG</span><span class="fcard-rating">★ 4.7</span></div>
-        <div class="fcard-name">Boys PG Near Metro</div>
-        <div class="fcard-loc">📍 Noida Sector 18</div>
-        <div class="fcard-feats"><span class="feat">🍽 Food</span><span class="feat">📶 WiFi</span><span class="feat">🧹 Clean</span></div>
-        <div class="fcard-price-row"><span class="fcard-price">₹7,500</span><span class="fcard-mo">/mo</span></div>
-        <div class="fcard-dep">Deposit: ₹15,000</div>
-      </div>
-    </div>
-
-    <div class="fcard" onclick="openDetail('h4')">
-      <div class="fcard-img bg-pink">🏘<span class="fcard-badge">Family ✓</span><button class="fcard-fav" onclick="favCard(event,this)">🤍</button></div>
-      <div class="fcard-body">
-        <div class="fcard-top"><span class="fcard-type">Floor</span><span class="fcard-rating">★ 4.6</span></div>
-        <div class="fcard-name">Builder Floor 1st</div>
-        <div class="fcard-loc">📍 Rohini Sec 24, Delhi</div>
-        <div class="fcard-feats"><span class="feat">🏗 3BHK</span><span class="feat">🅿 Parking</span><span class="feat">🌿 Garden</span></div>
-        <div class="fcard-price-row"><span class="fcard-price">₹22,000</span><span class="fcard-mo">/mo</span></div>
-        <div class="fcard-dep">Deposit: ₹44,000</div>
+<!-- ============ LANDLORD DASHBOARD ============ -->
+<main class="page hidden" id="page-landlord-dashboard">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">Home / Landlord Dashboard</div>
+      <div class="flex between wrap gap12">
+        <h2 style="font-size:26px;">Manoj's Dashboard</h2>
+        <button class="btn btn-primary btn-sm" onclick="showPage('add-property')">+ Add new property</button>
       </div>
     </div>
   </div>
-</section>
-
-<!-- AI ASSISTANT -->
-<div class="ai-banner" onclick="openModal('aiModal')">
-  <div class="ai-icon">🤖</div>
-  <div class="ai-text">
-    <h3>AI Home Assistant</h3>
-    <p>Tell AI your situation — it finds homes matched to your salary, family size, and commute.</p>
-    <div class="ai-example">"Got a job in Gurgaon Cyber City. Salary ₹50k. Family of 4. Which area is best?"</div>
-  </div>
-</div>
-
-<!-- RECOMMENDED -->
-<section class="section">
-  <div class="sec-row">
-    <h2 class="sec-title">Recommended <span>for You</span> ✨</h2>
-    <span class="see-all" onclick="openModal('filterModal')">See all</span>
-  </div>
-  <div class="vlist">
-    <div class="vcard" onclick="openDetail('h5')">
-      <div class="vcard-img bg-indigo">🏠</div>
-      <div style="flex:1;min-width:0">
-        <div class="vcard-type">1 BHK · Verified</div>
-        <div class="vcard-name">Cozy Studio Apartment</div>
-        <div class="vcard-loc">📍 Lajpat Nagar, Delhi · 0.5km metro</div>
-        <div class="vcard-tags"><span class="vtag">📶 WiFi</span><span class="vtag">❄ AC</span><span class="vtag">Semi-furnished</span></div>
+  <div class="container dash-layout" style="padding:28px 24px 60px;">
+    <nav class="dash-nav card pad">
+      <button class="active" onclick="dashTab(this,'l-overview')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-doc"/></svg> Overview</button>
+      <button onclick="dashTab(this,'l-listings')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-pin"/></svg> My Listings</button>
+      <button onclick="dashTab(this,'l-applicants')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-user"/></svg> Applicants</button>
+      <button onclick="dashTab(this,'l-leads')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-flag"/></svg> Leads</button>
+      <button onclick="dashTab(this,'l-earnings')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-money"/></svg> Rent & Earnings</button>
+      <button onclick="dashTab(this,'l-complaints')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-alert"/></svg> Complaints</button>
+      <button onclick="dashTab(this,'l-verify')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-security"/></svg> Verification</button>
+    </nav>
+    <div>
+      <div id="l-overview">
+        <div class="grid grid-4">
+          <div class="card stat-card"><b>4</b><span>Live listings</span></div>
+          <div class="card stat-card"><b>11</b><span>New applicants</span></div>
+          <div class="card stat-card"><b>₹74,000</b><span>Rent collected (Jul)</span></div>
+          <div class="card stat-card"><b>1</b><span>Open complaint</span></div>
+        </div>
+        <div class="card pad mt24">
+          <div class="flex between"><h4 style="font-size:15px;">Verification status</h4><span class="badge badge-verified">✓ Verified landlord</span></div>
+          <p class="small muted mt8">Your identity and property ownership documents are verified. Listings get a trust boost in search.</p>
+        </div>
       </div>
-      <div class="vcard-right">
-        <div class="vcard-rating">★ 4.8</div>
-        <div class="vcard-price">₹12,000</div>
-        <div class="vcard-mo">/month</div>
-        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h5')">Contact</button>
+
+      <div id="l-listings" class="hidden">
+        <div class="grid grid-3" id="landlord-listings"></div>
+      </div>
+
+      <div id="l-applicants" class="hidden">
+        <div class="app-row">
+          <div class="avatar">RS</div>
+          <div style="flex:1; min-width:180px;"><b>Ritika Sharma</b><div class="small muted mt8">2BHK, Kothrud · Aadhaar verified · Applied 4 Jul</div></div>
+          <span class="status-pill status-accepted">Accepted</span>
+        </div>
+        <div class="app-row">
+          <div class="avatar">VK</div>
+          <div style="flex:1; min-width:180px;"><b>Vikram Kulkarni</b><div class="small muted mt8">2BHK, Kothrud · Applied 6 Jul · Family, 3 members</div></div>
+          <button class="btn btn-primary btn-sm" onclick="respondApplicant(this,'accepted')">Accept</button>
+          <button class="btn btn-danger btn-sm" onclick="respondApplicant(this,'rejected')">Reject</button>
+        </div>
+        <div class="app-row">
+          <div class="avatar">SN</div>
+          <div style="flex:1; min-width:180px;"><b>Sneha Naik</b><div class="small muted mt8">1BHK, Baner · Applied 10 Jul · Working professional</div></div>
+          <button class="btn btn-primary btn-sm" onclick="respondApplicant(this,'accepted')">Accept</button>
+          <button class="btn btn-danger btn-sm" onclick="respondApplicant(this,'rejected')">Reject</button>
+        </div>
+      </div>
+
+      <div id="l-leads" class="hidden">
+        <div class="card pad">
+          <h4 style="font-size:15px;">Lead capture</h4>
+          <p class="small muted mt8">Interested seekers who enquired but haven't applied yet.</p>
+          <table class="mt16">
+            <tr><th>Name</th><th>Mobile</th><th>Interested in</th><th>Action</th></tr>
+            <tr><td>Priya Menon</td><td class="mono">98xxxxx210</td><td>2BHK, Kothrud</td><td><button class="btn btn-ghost btn-sm" onclick="toast('Calling Priya...')">Call back</button></td></tr>
+            <tr><td>Rahul Jain</td><td class="mono">99xxxxx884</td><td>1BHK, Baner</td><td><button class="btn btn-ghost btn-sm" onclick="toast('Calling Rahul...')">Call back</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="l-earnings" class="hidden">
+        <div class="card pad">
+          <table>
+            <tr><th>Property</th><th>Tenant</th><th>Month</th><th>Amount</th><th>Status</th></tr>
+            <tr><td>2BHK, Kothrud</td><td>Ritika S.</td><td>Jul 2026</td><td class="mono">₹18,500</td><td><span class="status-pill status-accepted">Received</span></td></tr>
+            <tr><td>PG, HSR Layout</td><td>—</td><td>Jul 2026</td><td class="mono">₹9,800</td><td><span class="status-pill status-pending">Awaiting tenant</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div id="l-complaints" class="hidden"></div>
+      <div id="l-verify" class="hidden">
+        <div class="card pad">
+          <h4 style="font-size:15px;">Landlord & property verification</h4>
+          <div class="upload-box mt16"><svg class="icon" style="width:22px;height:22px; margin:0 auto;"><use href="#ic-upload"/></svg><div class="mt8">Upload ID proof + property ownership documents</div></div>
+          <button class="btn btn-primary mt16" onclick="toast('Documents submitted for verification')">Submit for verification</button>
+        </div>
       </div>
     </div>
+  </div>
+</main>
 
-    <div class="vcard" onclick="openDetail('h6')">
-      <div class="vcard-img bg-teal">🏡</div>
-      <div style="flex:1;min-width:0">
-        <div class="vcard-type">2 BHK · Family</div>
-        <div class="vcard-name">Sharma Family Rental</div>
-        <div class="vcard-loc">📍 Janakpuri, Delhi · Peaceful area</div>
-        <div class="vcard-tags"><span class="vtag">🅿 Parking</span><span class="vtag">🛗 Lift</span><span class="vtag">🔒 CCTV</span></div>
+<!-- ============ ADD PROPERTY ============ -->
+<main class="page hidden" id="page-add-property">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Landlord Dashboard / Add Property</div><h2 style="font-size:26px;">List your property</h2><p class="muted mt8">Duplicate listings are detected automatically to keep search results clean.</p></div></div>
+  <div class="container" style="padding:32px 24px 60px; max-width:820px;">
+    <div class="card pad">
+      <h4 style="font-size:15px;">Basic details</h4>
+      <div class="form-grid mt16">
+        <div class="field full"><label>Property title</label><input type="text" placeholder="e.g. Spacious 2BHK near Kothrud Depot"></div>
+        <div class="field"><label>Property type</label><select><option>Flat</option><option>Independent House</option><option>PG</option><option>Room</option></select></div>
+        <div class="field"><label>BHK / Room type</label><select><option>1 RK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>Shared room</option></select></div>
+        <div class="field"><label>City</label><input type="text" placeholder="Pune"></div>
+        <div class="field"><label>Area / Colony</label><input type="text" placeholder="Kothrud"></div>
+        <div class="field full"><label>Full address (shown only after acceptance)</label><input type="text" placeholder="Street, landmark, PIN code"></div>
       </div>
-      <div class="vcard-right">
-        <div class="vcard-rating">★ 4.9</div>
-        <div class="vcard-price">₹16,500</div>
-        <div class="vcard-mo">/month</div>
-        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h6')">Contact</button>
+
+      <h4 class="mt32" style="font-size:15px;">Rent & availability</h4>
+      <div class="form-grid mt16">
+        <div class="field"><label>Monthly rent (₹)</label><input type="number" placeholder="18500"></div>
+        <div class="field"><label>Security deposit (₹)</label><input type="number" placeholder="25000"></div>
+        <div class="field"><label>Available from</label><input type="date"></div>
+        <div class="field"><label>Furnishing</label><select><option>Furnished</option><option>Semi-furnished</option><option>Unfurnished</option></select></div>
+      </div>
+      <div class="mt16">
+        <label class="small muted" style="display:block; margin-bottom:8px; font-weight:700;">Preferred tenants</label>
+        <div class="pill-select">
+          <label><input type="checkbox"><span>Family</span></label>
+          <label><input type="checkbox"><span>Bachelor Male</span></label>
+          <label><input type="checkbox"><span>Bachelor Female</span></label>
+          <label><input type="checkbox"><span>Working professional</span></label>
+          <label><input type="checkbox"><span>Students</span></label>
+        </div>
+      </div>
+
+      <h4 class="mt32" style="font-size:15px;">Facilities</h4>
+      <div class="pill-select mt16">
+        <label><input type="checkbox" checked><span>Wi-Fi</span></label>
+        <label><input type="checkbox" checked><span>24x7 Water</span></label>
+        <label><input type="checkbox"><span>Parking</span></label>
+        <label><input type="checkbox"><span>Lift</span></label>
+        <label><input type="checkbox"><span>Security guard</span></label>
+        <label><input type="checkbox"><span>Power backup</span></label>
+        <label><input type="checkbox"><span>Pet friendly</span></label>
+      </div>
+
+      <h4 class="mt32" style="font-size:15px;">Photos, videos & documents</h4>
+      <div class="grid grid-2 mt16">
+        <div class="upload-box"><svg class="icon" style="width:22px;height:22px; margin:0 auto;"><use href="#ic-upload"/></svg><div class="mt8">Upload photos (min. 4) — auto-watermarked</div></div>
+        <div class="upload-box"><svg class="icon" style="width:22px;height:22px; margin:0 auto;"><use href="#ic-upload"/></svg><div class="mt8">Upload a walkthrough video (optional)</div></div>
+        <div class="upload-box full" style="grid-column:1/-1;"><svg class="icon" style="width:22px;height:22px; margin:0 auto;"><use href="#ic-doc"/></svg><div class="mt8">Upload property ownership proof — required for the verified badge</div></div>
+      </div>
+
+      <label class="checkbox-row mt24"><input type="checkbox" checked> Notify me when a tenant applies or messages</label>
+      <div class="flex gap12 mt24">
+        <button class="btn btn-primary" onclick="submitListing()">Publish listing</button>
+        <button class="btn btn-ghost" onclick="toast('Draft saved')">Save as draft</button>
       </div>
     </div>
+  </div>
+</main>
 
-    <div class="vcard" onclick="openDetail('h3')">
-      <div class="vcard-img bg-orange">🤝</div>
-      <div style="flex:1;min-width:0">
-        <div class="vcard-type">PG · Girls Only</div>
-        <div class="vcard-name">Working Women PG</div>
-        <div class="vcard-loc">📍 Saket, Delhi · Girls only</div>
-        <div class="vcard-tags"><span class="vtag">🍽 3 Meals</span><span class="vtag">📶 WiFi</span><span class="vtag">Daily clean</span></div>
+<!-- ============ PAYMENTS ============ -->
+<main class="page hidden" id="page-payments">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Tenant Dashboard / Payment</div><h2 style="font-size:26px;">Complete your payment</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px; max-width:640px;">
+    <div class="receipt">
+      <div class="receipt-row"><span>Property</span><span>2BHK Flat, Kothrud, Pune</span></div>
+      <div class="receipt-row"><span>Token / advance amount</span><span>₹8,500</span></div>
+      <div class="receipt-row"><span>Security deposit</span><span>₹25,000</span></div>
+      <div class="receipt-row"><span>Homesathi service fee</span><span>₹0</span></div>
+      <div class="receipt-row total"><span>Total payable now</span><span>₹33,500</span></div>
+    </div>
+    <div class="card pad mt24">
+      <h4 style="font-size:15px;">Choose payment method</h4>
+      <div class="pill-select mt16">
+        <label><input type="radio" name="pm" checked><span>UPI</span></label>
+        <label><input type="radio" name="pm"><span>Debit / Credit Card</span></label>
+        <label><input type="radio" name="pm"><span>Net Banking</span></label>
       </div>
-      <div class="vcard-right">
-        <div class="vcard-rating">★ 4.7</div>
-        <div class="vcard-price">₹8,000</div>
-        <div class="vcard-mo">/month</div>
-        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('h3')">Contact</button>
+      <div class="field mt16"><label>UPI ID</label><input type="text" placeholder="yourname@upi"></div>
+      <button class="btn btn-primary btn-block mt24" onclick="doPayment()">Pay ₹33,500 securely</button>
+      <div class="flex gap8 mt16" style="align-items:center; justify-content:center;">
+        <svg class="icon" style="width:16px;height:16px; color:var(--teal);"><use href="#ic-security"/></svg>
+        <span class="small muted">256-bit encrypted payment gateway · PCI-DSS compliant</span>
       </div>
     </div>
   </div>
-</section>
+</main>
 
-<!-- MAP -->
-<div class="map-wrap">
-  <div class="sec-row" style="padding:0 0 10px">
-    <h2 class="sec-title">Find on <span>Map</span> 🗺</h2>
+<!-- ============ AGREEMENT PDF PREVIEW ============ -->
+<main class="page hidden" id="page-agreement">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Tenant Dashboard / Agreement</div><h2 style="font-size:26px;">Rent agreement preview</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px; max-width:760px;">
+    <div class="agreement-paper">
+      <div class="wm">HOMESATHI</div>
+      <h3>RENT AGREEMENT</h3>
+      <p><b>This agreement</b> is made on 05 July 2026 between the Landlord and Tenant listed below, facilitated via Homesathi (homesathi.in).</p>
+      <p class="mt16"><b>Landlord:</b> Manoj Tiwari, Kothrud, Pune</p>
+      <p><b>Tenant:</b> Ritika Sharma, mobile verified via OTP</p>
+      <p><b>Property:</b> 2BHK Flat, 3rd Floor, Kothrud, Pune – 411038</p>
+      <p><b>Tenancy period:</b> 01 Jul 2026 to 30 Jun 2027 (11 months)</p>
+      <p><b>Monthly rent:</b> ₹18,500, payable by the 5th of every month</p>
+      <p><b>Security deposit:</b> ₹25,000, refundable per Homesathi's refund policy</p>
+      <p class="mt16" style="font-size:12px; color:var(--muted);">This is a system-generated preview for the tenancy period matching the accepted application and completed payment. The final signed PDF carries a unique agreement ID and QR verification stamp.</p>
+    </div>
+    <div class="flex gap12 mt24">
+      <button class="btn btn-primary" onclick="toast('Agreement PDF downloaded')"><svg class="icon" style="width:16px;height:16px;stroke:var(--indigo)"><use href="#ic-doc"/></svg> Download PDF</button>
+      <button class="btn btn-outline" onclick="showPage('t-agreements'); showPage('tenant-dashboard')">Back to dashboard</button>
+    </div>
   </div>
-  <div class="map-card">
-    <div id="mapContainer" onclick="loadMap()">
-      <div class="map-placeholder-content">
-        <div style="font-size:40px">🗺</div>
-        <div style="font-size:13px;font-weight:600;color:var(--mid)">View homes on live map</div>
-        <div style="font-size:11px;color:var(--muted)">Tap to load Google Maps</div>
+</main>
+
+<!-- ============ REVIEWS / REFUND ============ -->
+<main class="page hidden" id="page-reviews">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Reviews & Refunds</div><h2 style="font-size:26px;">Reviews & refund calculator</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px;">
+    <div class="grid grid-2" style="align-items:flex-start;">
+      <div>
+        <h4 style="font-size:15px;">Leave a review</h4>
+        <div class="card pad mt16">
+          <div class="field"><label>Property</label><select><option>2BHK Flat, Kothrud, Pune</option></select></div>
+          <div class="field mt16"><label>Rating</label>
+            <div class="flex gap8" id="starPicker">
+              <svg class="icon" style="width:22px;height:22px; color:var(--line); cursor:pointer;" onclick="pickStar(1)" data-star="1"><use href="#ic-star"/></svg>
+              <svg class="icon" style="width:22px;height:22px; color:var(--line); cursor:pointer;" onclick="pickStar(2)" data-star="2"><use href="#ic-star"/></svg>
+              <svg class="icon" style="width:22px;height:22px; color:var(--line); cursor:pointer;" onclick="pickStar(3)" data-star="3"><use href="#ic-star"/></svg>
+              <svg class="icon" style="width:22px;height:22px; color:var(--line); cursor:pointer;" onclick="pickStar(4)" data-star="4"><use href="#ic-star"/></svg>
+              <svg class="icon" style="width:22px;height:22px; color:var(--line); cursor:pointer;" onclick="pickStar(5)" data-star="5"><use href="#ic-star"/></svg>
+            </div>
+          </div>
+          <div class="field mt16"><label>Your review</label><textarea rows="3" placeholder="Share your experience..."></textarea></div>
+          <label class="checkbox-row mt8"><input type="checkbox" id="dissatisfied" onchange="document.getElementById('refundNote').classList.toggle('hidden', !this.checked)"> I'm dissatisfied and want to request a refund</label>
+          <div id="refundNote" class="hidden small muted mt8">You can raise a refund request using the calculator alongside — based on the number of days stayed.</div>
+          <button class="btn btn-primary mt16" onclick="toast('Review submitted — thank you!')">Submit review</button>
+        </div>
+
+        <h4 class="mt32" style="font-size:15px;">Recent reviews</h4>
+        <div class="grid" style="gap:14px;" class="mt16">
+          <div class="review-card card mt16"><div class="avatar">RS</div><div><div class="flex gap8"><b>Ritika S.</b><span class="rating-stars">★★★★★</span></div><p class="small muted mt8">Exactly as shown in photos. Landlord was responsive throughout.</p></div></div>
+          <div class="review-card card mt16"><div class="avatar" style="background:var(--brick)">AK</div><div><div class="flex gap8"><b>Amit K.</b><span class="rating-stars">★★☆☆☆</span></div><p class="small muted mt8">Water supply issue for 3 days, had to leave early. Refund was processed fairly though.</p></div></div>
+        </div>
       </div>
-      <iframe id="mapEmbed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+      <div>
+        <h4 style="font-size:15px;">Refund calculator</h4>
+        <div class="refund-calc mt16">
+          <div class="field"><label>Monthly rent already paid (₹)</label><input type="number" id="rc-amount" value="18500" oninput="calcRefund()"></div>
+          <div class="field mt16"><label>Days stayed this cycle (out of 30)</label><input type="range" id="rc-days" min="0" max="30" value="10" oninput="calcRefund()">
+            <div class="small muted between flex mt8"><span>0 days</span><span class="range-out" id="rc-daysOut">10 days</span><span>30 days</span></div>
+          </div>
+          <div class="card pad mt16" style="background:#fff;">
+            <div class="receipt-row"><span>Amount paid</span><span class="mono" id="rc-paid">₹18,500</span></div>
+            <div class="receipt-row"><span>Pro-rata used</span><span class="mono" id="rc-used">₹6,167</span></div>
+            <div class="receipt-row total"><span>Eligible refund</span><span class="mono" id="rc-refund">₹12,333</span></div>
+          </div>
+          <button class="btn btn-teal btn-block mt16" onclick="toast('Refund request raised — you will hear back within 3 working days')">Raise refund request</button>
+          <p class="small muted mt16">Refunds are calculated pro-rata by number of days stayed in the billing cycle, minus any non-refundable charges disclosed at booking.</p>
+        </div>
+      </div>
     </div>
-    <div class="map-filters">
-      <span class="mftag" onclick="filterMap('office')">🏢 Near office</span>
-      <span class="mftag" onclick="filterMap('metro')">🚇 Metro nearby</span>
-      <span class="mftag" onclick="filterMap('school')">🏫 Schools</span>
-      <span class="mftag" onclick="filterMap('hospital')">🏥 Hospitals</span>
-      <span class="mftag" onclick="filterMap('market')">🛒 Markets</span>
+  </div>
+</main>
+
+<!-- ============ COMPLAINTS ============ -->
+<main class="page hidden" id="page-complaints">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Complaints & Support</div><h2 style="font-size:26px;">Complaints & support</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px;">
+    <div class="grid grid-2" style="align-items:flex-start;">
+      <div>
+        <div class="card pad">
+          <h4 style="font-size:15px;">Raise a new complaint</h4>
+          <div class="field mt16"><label>Category</label><select id="cx-cat"><option>Landlord not responding</option><option>Property condition issue</option><option>Payment / refund issue</option><option>Fraud or fake listing</option><option>Emergency issue</option></select></div>
+          <div class="field mt16"><label>Related property</label><input type="text" placeholder="e.g. 2BHK Flat, Kothrud"></div>
+          <div class="field mt16"><label>Describe the issue</label><textarea rows="4" placeholder="Tell us what happened..."></textarea></div>
+          <label class="checkbox-row mt8"><input type="checkbox" id="cx-emergency"> Mark as emergency (urgent safety issue)</label>
+          <button class="btn btn-primary mt16" onclick="submitComplaint()">Submit complaint</button>
+        </div>
+        <div class="card pad mt24" style="background:var(--brick); color:#fff;">
+          <div class="flex gap12" style="align-items:center;"><svg class="icon" style="stroke:#fff;"><use href="#ic-alert"/></svg><b>Emergency? Call our 24x7 helpline</b></div>
+          <div class="mono mt8" style="font-size:19px;">1800-123-4567</div>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:15px;">Your complaints</h4>
+        <div id="complaint-list" class="mt16"></div>
+      </div>
     </div>
   </div>
-</div>
+</main>
 
-<!-- RENT CALCULATOR -->
-<section class="section" style="padding-top:16px">
-  <div class="sec-row">
-    <h2 class="sec-title">Rent <span>Calculator</span> 🧮</h2>
-  </div>
-  <div class="calc-card">
-    <div class="calc-row"><span class="calc-lbl">Monthly rent</span><input class="calc-inp" id="cRent" type="number" value="15000" oninput="calcTotal()"/></div>
-    <div class="calc-row"><span class="calc-lbl">Electricity (est.)</span><input class="calc-inp" id="cElec" type="number" value="1500" oninput="calcTotal()"/></div>
-    <div class="calc-row"><span class="calc-lbl">Water / Maintenance</span><input class="calc-inp" id="cWater" type="number" value="500" oninput="calcTotal()"/></div>
-    <div class="calc-row"><span class="calc-lbl">Monthly commute</span><input class="calc-inp" id="cTravel" type="number" value="2000" oninput="calcTotal()"/></div>
-    <hr class="calc-div"/>
-    <div class="calc-total">
-      <span class="calc-total-lbl">Total monthly cost</span>
-      <span class="calc-total-val" id="calcResult">₹19,000</span>
+<!-- ============ ABOUT ============ -->
+<main class="page hidden" id="page-about">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / About</div><h2 style="font-size:26px;">Renting, minus the runaround</h2></div></div>
+  <div class="container" style="padding:40px 24px 60px;">
+    <div class="grid grid-2" style="align-items:center;">
+      <div>
+        <p class="muted" style="font-size:16px; line-height:1.7;">Homesathi started with a simple frustration: finding a rented home in India usually means brokerage fees, unverified listings, and landlords who never call back. We built a platform where seekers apply directly, landlords screen without the phone tag, and every tenancy ends with a real agreement — not a WhatsApp forward.</p>
+        <p class="muted mt16" style="font-size:16px; line-height:1.7;">Today, Homesathi covers 820+ colonies across India, with a dedicated verification team that physically checks every property before it earns our stamp.</p>
+      </div>
+      <div class="quote-card">
+        <p>"Our mission is simple — sathi means companion. We want to be the one honest companion in an otherwise confusing rental market."</p>
+        <div class="quote-by">— Homesathi Founding Team</div>
+      </div>
     </div>
-    <button class="calc-action" onclick="shareCalc()">📤 Save & Share Calculation</button>
-  </div>
-</section>
-
-<!-- RELOCATION SERVICES -->
-<section class="section" style="padding-top:20px">
-  <div class="sec-row">
-    <h2 class="sec-title">Relocation <span>Services</span> 🚚</h2>
-    <span class="see-all">See all</span>
-  </div>
-  <div class="svc-scroll">
-    <div class="svc-card" onclick="showService('Packers & Movers')"><div class="svc-icon">🚚</div><div class="svc-name">Packers & Movers</div></div>
-    <div class="svc-card" onclick="showService('Furniture Rental')"><div class="svc-icon">🛋</div><div class="svc-name">Furniture Rental</div></div>
-    <div class="svc-card" onclick="showService('Maid Services')"><div class="svc-icon">🧹</div><div class="svc-name">Maid Services</div></div>
-    <div class="svc-card" onclick="showService('Internet Setup')"><div class="svc-icon">📶</div><div class="svc-name">Internet Setup</div></div>
-    <div class="svc-card" onclick="showService('Gas Connection')"><div class="svc-icon">🔥</div><div class="svc-name">Gas Connection</div></div>
-    <div class="svc-card" onclick="showService('Roommate Match')"><div class="svc-icon">🤝</div><div class="svc-name">Roommate Match</div></div>
-  </div>
-</section>
-
-<!-- TRUST -->
-<section class="section" style="padding-top:20px">
-  <div class="sec-row">
-    <h2 class="sec-title">HomeSathi <span>Promise</span> 🛡</h2>
-  </div>
-  <div class="trust-scroll">
-    <div class="trust-card"><div class="trust-icon">✅</div><div class="trust-title">Verified Owners</div><div class="trust-sub">ID checked</div></div>
-    <div class="trust-card"><div class="trust-icon">📸</div><div class="trust-title">Real Photos</div><div class="trust-sub">No fake images</div></div>
-    <div class="trust-card"><div class="trust-icon">📜</div><div class="trust-title">Digital Agreement</div><div class="trust-sub">Legal & secure</div></div>
-    <div class="trust-card"><div class="trust-icon">💬</div><div class="trust-title">Secure Chat</div><div class="trust-sub">In-app only</div></div>
-    <div class="trust-card"><div class="trust-icon">⭐</div><div class="trust-title">Real Reviews</div><div class="trust-sub">From tenants</div></div>
-  </div>
-</section>
-
-<!-- OWNER BANNER -->
-<div class="owner-banner">
-  <div class="owner-emoji">🏠</div>
-  <div>
-    <div class="owner-title">Have a vacant property?</div>
-    <div class="owner-sub">List your room, floor, or full house. Earn monthly income from verified tenants.</div>
-    <button class="owner-cta" onclick="openModal('ownerModal')">List Property Free →</button>
-  </div>
-</div>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <div class="nav-item active" onclick="navTo(this,'home')">
-    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-    Home
-  </div>
-  <div class="nav-item" onclick="navTo(this,'search')">
-    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    Search
-  </div>
-  <div class="nav-item" onclick="navTo(this,'saved')">
-    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-    Saved
-  </div>
-  <div class="nav-item" onclick="navTo(this,'chat')">
-    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Chats
-  </div>
-  <div class="nav-item" onclick="openModal('authModal')">
-    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    Profile
-  </div>
-</nav>
-
-<!-- ── MODALS ── -->
-
-<!-- AUTH -->
-<div class="overlay" id="authModal" onclick="overlayClose(event,'authModal')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">Login / Sign up</div>
-    <div class="modal-sub">Enter your mobile number — we'll send an OTP.</div>
-    <div style="display:flex;gap:8px;margin-bottom:9px">
-      <input class="m-input" style="width:58px;flex-shrink:0;margin-bottom:0" value="+91" readonly/>
-      <input class="m-input" style="flex:1;margin-bottom:0" type="tel" id="mobileNum" placeholder="10-digit mobile number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')"/>
+    <div class="grid grid-4 mt32">
+      <div class="card pad center"><b class="mono" style="font-size:22px; color:var(--indigo);">15,400+</b><div class="small muted mt8">Verified listings</div></div>
+      <div class="card pad center"><b class="mono" style="font-size:22px; color:var(--indigo);">820+</b><div class="small muted mt8">Colonies covered</div></div>
+      <div class="card pad center"><b class="mono" style="font-size:22px; color:var(--indigo);">38</b><div class="small muted mt8">Cities</div></div>
+      <div class="card pad center"><b class="mono" style="font-size:22px; color:var(--indigo);">4.7★</b><div class="small muted mt8">Average rating</div></div>
     </div>
-    <button class="m-btn" style="margin-bottom:12px" onclick="sendOTP()">Send OTP →</button>
-    <div class="m-divider">or continue with</div>
-    <button class="g-btn" onclick="googleLogin()"><div class="g-logo">G</div> Continue with Google</button>
   </div>
-</div>
+</main>
 
-<!-- OTP -->
-<div class="overlay" id="otpModal" onclick="overlayClose(event,'otpModal')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">Enter OTP</div>
-    <div class="modal-sub" id="otpSubText">OTP sent to your number.</div>
-    <input class="m-input" type="tel" id="otpInput" placeholder="4-digit OTP" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')"/>
-    <button class="m-btn" onclick="verifyOTP()">Verify & Login →</button>
-    <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--muted)">Didn't receive? <span style="color:var(--primary);font-weight:600;cursor:pointer" onclick="resendOTP()">Resend OTP</span></div>
+<!-- ============ CONTACT ============ -->
+<main class="page hidden" id="page-contact">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / Contact</div><h2 style="font-size:26px;">Get in touch</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px;">
+    <div class="grid grid-2" style="align-items:flex-start;">
+      <div class="card pad">
+        <div class="field"><label>Your name</label><input type="text"></div>
+        <div class="field mt16"><label>Mobile or email</label><input type="text"></div>
+        <div class="field mt16"><label>Message</label><textarea rows="4"></textarea></div>
+        <button class="btn btn-primary mt16" onclick="toast('Message sent — we will reply within 24 hours')">Send message</button>
+      </div>
+      <div class="flex" style="flex-direction:column; gap:16px;">
+        <div class="card pad flex gap12"><svg class="icon" style="color:var(--teal)"><use href="#ic-chat"/></svg><div><b>WhatsApp support</b><div class="small muted mt8">+91 98xxx-xxxxx · 9am–9pm daily</div></div></div>
+        <div class="card pad flex gap12"><svg class="icon" style="color:var(--teal)"><use href="#ic-alert"/></svg><div><b>24x7 emergency helpline</b><div class="small muted mt8">1800-123-4567</div></div></div>
+        <div class="card pad flex gap12"><svg class="icon" style="color:var(--teal)"><use href="#ic-pin"/></svg><div><b>Head office</b><div class="small muted mt8">Homesathi Technologies, Baner Road, Pune 411045</div></div></div>
+      </div>
+    </div>
   </div>
-</div>
+</main>
 
-<!-- AI MODAL -->
-<div class="overlay" id="aiModal" onclick="overlayClose(event,'aiModal')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">🤖 AI Home Assistant</div>
-    <div class="modal-sub">Tell us your situation — AI finds homes perfectly matched for you.</div>
-    <input class="m-input" type="text" id="aiCity" placeholder="Which city are you moving to? e.g. Gurgaon"/>
-    <input class="m-input" type="text" id="aiPurpose" placeholder="Reason for moving? Job / Study / Family"/>
-    <div class="m-row">
-      <input class="m-input" style="margin-bottom:0" type="number" id="aiSalary" placeholder="Monthly salary (₹)"/>
-      <input class="m-input" style="margin-bottom:0" type="number" id="aiMembers" placeholder="Family members"/>
-    </div>
-    <div style="margin-bottom:9px"></div>
-    <input class="m-input" type="text" id="aiOffice" placeholder="Office / College location?"/>
-    <div class="m-lbl">Budget range</div>
-    <div class="m-chip-group" id="budgetChips">
-      <div class="m-chip" onclick="selOne(this,'budgetChips')">Under ₹10k</div>
-      <div class="m-chip" onclick="selOne(this,'budgetChips')">₹10k – ₹20k</div>
-      <div class="m-chip sel" onclick="selOne(this,'budgetChips')">₹20k – ₹35k</div>
-      <div class="m-chip" onclick="selOne(this,'budgetChips')">₹35k+</div>
-    </div>
-    <button class="m-btn" onclick="askAI()">Find Homes with AI →</button>
+<!-- ============ FAQ ============ -->
+<main class="page hidden" id="page-faq">
+  <div class="page-header"><div class="container"><div class="breadcrumb">Home / FAQ</div><h2 style="font-size:26px;">Frequently asked questions</h2></div></div>
+  <div class="container" style="padding:32px 24px 60px; max-width:760px;">
+    <div id="faqList"></div>
   </div>
-</div>
+</main>
 
-<!-- FILTER MODAL -->
-<div class="overlay" id="filterModal" onclick="overlayClose(event,'filterModal')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">Filter Homes</div>
-    <input class="m-input" type="text" id="filterCity" placeholder="City / Area / Landmark"/>
-    <div class="m-row">
-      <select class="m-select" id="filterType" style="margin-bottom:0">
-        <option value="">Property type</option>
-        <option>Single Room</option><option>PG / Hostel</option><option>1 BHK</option>
-        <option>2 BHK</option><option>3 BHK</option><option>Independent Floor</option>
-      </select>
-      <select class="m-select" id="filterFurnish" style="margin-bottom:0">
-        <option value="">Furnishing</option>
-        <option>Fully furnished</option><option>Semi furnished</option><option>Unfurnished</option>
-      </select>
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="flex gap12" style="align-items:center;">
+        <div class="brand-mark"><svg class="icon" style="stroke:#FBF4E6; width:20px;height:20px;"><use href="#ic-pin"/></svg></div>
+        <div class="brand-name" style="color:var(--paper);">Homesathi</div>
+      </div>
+      <p class="small mt16" style="color:#c3cee2;">Ghar dhoondo, bharose ke saath — India's rental marketplace for rooms, PGs, flats and houses.</p>
+      <div class="flex gap8 mt16"><span class="badge badge-verified">₹0 brokerage</span></div>
     </div>
-    <div style="margin-bottom:9px"></div>
-    <div class="m-row">
-      <input class="m-input" style="margin-bottom:0" type="number" id="filterMin" placeholder="Min rent (₹)"/>
-      <input class="m-input" style="margin-bottom:0" type="number" id="filterMax" placeholder="Max rent (₹)"/>
+    <div><h4>Explore</h4>
+      <a onclick="showPage('search')">Search listings</a>
+      <a onclick="showPage('add-property')">List a property</a>
+      <a onclick="showPage('reviews')">Reviews & refunds</a>
+      <a onclick="showPage('faq')">FAQ</a>
     </div>
-    <div style="margin-bottom:9px"></div>
-    <div class="m-lbl">Amenities</div>
-    <div class="m-chip-group">
-      <div class="m-chip" onclick="this.classList.toggle('sel')">📶 WiFi</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">❄ AC</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">🅿 Parking</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">🛗 Lift</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">🍽 Meals</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">🔒 Security</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">⚡ Power backup</div>
+    <div><h4>Support</h4>
+      <a onclick="showPage('complaints')">Complaints & support</a>
+      <a onclick="showPage('contact')">Contact us</a>
+      <a onclick="toast('Opening WhatsApp chat...')">WhatsApp support</a>
+      <a onclick="showPage('about')">About Homesathi</a>
     </div>
-    <div class="m-lbl">Preferred for</div>
-    <div class="m-chip-group">
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Family</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Bachelor</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Working Women</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Students</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Couples</div>
+    <div><h4>Trust & Safety</h4>
+      <a onclick="showPage('faq')">Verification process</a>
+      <a onclick="toast('Opening report form...')">Report abuse</a>
+      <a onclick="toast('Opening privacy policy...')">Privacy policy</a>
+      <a onclick="toast('Opening terms...')">Terms of service</a>
     </div>
-    <button class="m-btn" onclick="applyFilter()">Apply Filters →</button>
   </div>
-</div>
-
-<!-- OWNER MODAL -->
-<div class="overlay" id="ownerModal" onclick="overlayClose(event,'ownerModal')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <div class="modal-title">List Your Property</div>
-    <div class="modal-sub">Free listing with a verified badge. Reach thousands of tenants.</div>
-    <input class="m-input" type="text" id="oName" placeholder="Your full name"/>
-    <input class="m-input" type="tel" id="oPhone" placeholder="Mobile number"/>
-    <input class="m-input" type="text" id="oAddress" placeholder="Property full address"/>
-    <div class="m-row">
-      <select class="m-select" id="oPropType" style="margin-bottom:0">
-        <option value="">Property type</option>
-        <option>Single Room</option><option>1 BHK</option><option>2 BHK</option>
-        <option>3 BHK</option><option>Full Floor</option><option>Full House</option>
-      </select>
-      <input class="m-input" style="margin-bottom:0" type="number" id="oRent" placeholder="Monthly rent (₹)"/>
-    </div>
-    <div style="margin-bottom:9px"></div>
-    <div class="m-lbl">Preferred tenants</div>
-    <div class="m-chip-group">
-      <div class="m-chip sel" onclick="this.classList.toggle('sel')">Family</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Bachelor</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Working Women</div>
-      <div class="m-chip" onclick="this.classList.toggle('sel')">Students</div>
-    </div>
-    <button class="m-btn" onclick="submitProperty()">Submit Property →</button>
+  <div class="container footer-bottom">
+    <span>© 2026 Homesathi Technologies Pvt. Ltd. All rights reserved.</span>
+    <span>Made for renters and landlords across India 🇮🇳</span>
   </div>
-</div>
+</footer>
 
-<!-- DETAIL MODAL -->
-<div class="overlay" id="detailModal" onclick="overlayClose(event,'detailModal')">
-  <div class="modal" id="detailContent"></div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+<button class="wa-float" onclick="toast('Opening WhatsApp support...')" aria-label="WhatsApp support">
+  <svg viewBox="0 0 32 32" width="26" height="26" fill="#fff"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c1.9 1 4.1 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.2 1.2-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.3 9.9 10.1 5.1 16 5.1S26.7 9.9 26.7 15.8 21.9 26 16 26zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+</button>
 
 <script>
-// ── DATA ──
-const homes = {
-  h1:{name:'Sunshine Apartment',type:'2 BHK',loc:'Dwarka Sec 12, Delhi',price:18000,deposit:36000,rating:4.9,emoji:'🏡',bg:'bg-green',owner:'Rajesh Sharma',badge:'✅ Verified Owner',desc:'Sunlit 2 BHK in peaceful Dwarka. Perfect for families. Metro 800m away. All modern amenities included.',feats:['📶 WiFi','❄ AC in all rooms','🅿 Covered parking','🛗 Lift','🔒 24/7 security','⚡ Power backup','🌿 Garden view']},
-  h2:{name:'Green Valley Residency',type:'3 BHK',loc:'Cyber City, Gurgaon',price:32000,deposit:64000,rating:4.8,emoji:'🏢',bg:'bg-blue',owner:'Priya Malhotra',badge:'✅ Verified · Premium',desc:'Luxurious 3 BHK in the heart of Gurgaon. Walking distance to Cyber City offices. Fully furnished with premium fittings.',feats:['❄ Central AC','🍽 3 meals included','🅿 2 car parking','🛗 High-speed lift','🏊 Swimming pool','🏋 Gym','📶 100 Mbps WiFi']},
-  h3:{name:'Boys PG Near Metro',type:'PG / Shared',loc:'Noida Sector 18',price:7500,deposit:15000,rating:4.7,emoji:'🛏',bg:'bg-orange',owner:'Sunita Gupta',badge:'✅ Verified Owner',desc:'Budget-friendly PG for working professionals. Metro right next door. Clean rooms, daily meals, and housekeeping included.',feats:['🍽 3 meals daily','📶 WiFi','🧹 Daily cleaning','🧺 Laundry','🔒 CCTV','🛁 Attached bathroom']},
-  h4:{name:'Builder Floor 1st',type:'Independent Floor',loc:'Rohini Sec 24, Delhi',price:22000,deposit:44000,rating:4.6,emoji:'🏘',bg:'bg-pink',owner:'Anil Verma',badge:'✅ Verified Owner',desc:'Spacious 3 BHK first floor in family-friendly Rohini. Elderly couple owners on ground floor. Very safe neighborhood.',feats:['🏗 3 BHK + study room','🅿 Parking','🌿 Lawn access','🔒 Gated community','🐕 Pet friendly','📺 Cable TV']},
-  h5:{name:'Cozy Studio Apartment',type:'1 BHK',loc:'Lajpat Nagar, Delhi',price:12000,deposit:24000,rating:4.8,emoji:'🏠',bg:'bg-indigo',owner:'Meena Kapoor',badge:'✅ Verified Owner',desc:'Perfect 1 BHK for singles or couples. Lajpat Nagar market 5 min walk. Metro just 500 meters away.',feats:['📶 WiFi','❄ AC','🛋 Semi-furnished','🍳 Modern kitchen','🧺 Washing machine','🔒 Digital door lock']},
-  h6:{name:'Sharma Family Rental',type:'2 BHK',loc:'Janakpuri, Delhi',price:16500,deposit:33000,rating:4.9,emoji:'🏡',bg:'bg-teal',owner:'D.P. Sharma',badge:'✅ Verified · Family preferred',desc:'Lovely 2 BHK in peaceful Janakpuri. Owner family lives upstairs — very safe for families with kids. School 200m away.',feats:['🅿 Parking','🛗 Lift','🔒 24h security','🌿 Park nearby','🏫 School 200m','🏥 Hospital 500m']},
-};
+/* ================= DATA ================= */
+const LISTINGS = [
+  {id:1, title:"2BHK Semi-furnished Flat", type:"Flat", loc:"Kothrud, Pune", price:18500, deposit:25000, occ:"family", furnish:"semi", verified:true, available:true, newTag:false, desc:"A well-lit 2BHK on the 3rd floor, close to Kothrud bus depot and Karve Road. Ideal for a small family."},
+  {id:2, title:"PG for Girls — Single Sharing", type:"PG", loc:"HSR Layout, Bengaluru", price:9800, deposit:5000, occ:"girls", furnish:"furnished", verified:true, available:true, newTag:true, desc:"Fully furnished PG with home-cooked meals, walking distance to HSR BDA Complex."},
+  {id:3, title:"1RK Studio near Metro", type:"Room", loc:"Andheri West, Mumbai", price:14000, deposit:20000, occ:"bachelor", furnish:"furnished", verified:false, available:true, newTag:false, desc:"Compact 1RK, 5 mins walk from Andheri metro station. Great for working professionals."},
+  {id:4, title:"3BHK Independent House", type:"Independent House", loc:"Vaishali Nagar, Jaipur", price:22000, deposit:40000, occ:"family", furnish:"unfurnished", verified:true, available:false, newTag:false, desc:"Spacious independent house with private terrace and parking for two cars."},
+  {id:5, title:"Bachelor Room, Shared", type:"Room", loc:"Sector 62, Noida", price:7200, deposit:7000, occ:"bachelor", furnish:"semi", verified:true, available:true, newTag:true, desc:"Shared room in a 3BHK, close to Electronic City Metro and IT parks."},
+  {id:6, title:"1BHK Flat, Society Living", type:"Flat", loc:"Baner, Pune", price:15500, deposit:25000, occ:"anyone", furnish:"semi", verified:true, available:true, newTag:false, desc:"1BHK in a gated society with clubhouse, gym and 24x7 security."},
+  {id:7, title:"PG for Boys — Twin Sharing", type:"PG", loc:"Madhapur, Hyderabad", price:8500, deposit:5000, occ:"bachelor", furnish:"furnished", verified:false, available:true, newTag:false, desc:"Twin sharing PG near HITEC City, includes Wi-Fi and laundry."},
+  {id:8, title:"2BHK Family Flat", type:"Flat", loc:"Salt Lake, Kolkata", price:16800, deposit:25000, occ:"family", furnish:"unfurnished", verified:true, available:true, newTag:false, desc:"Quiet residential flat close to Sector V, ideal for families with school-going kids."},
+];
 
-const allHomes = Object.values(homes);
+let state = { lang:'en', favorites:new Set(), recentlyViewed:[], compare:new Set(), currentProperty:1, filters:{occupancy:null, furnish:null}, complaints:[
+  {id:1, cat:"Property condition issue", desc:"Water leakage in bathroom ceiling.", status:"resolved", date:"3 Jul 2026"},
+  {id:2, cat:"Payment / refund issue", desc:"Refund not yet credited after 5 days.", status:"open", date:"12 Jul 2026"}
+]};
 
-// ── STATE ──
-let userLoggedIn = false;
-let savedHomes = new Set();
-let mockOTP = '';
-let userPhone = '';
-let userLat = null, userLng = null;
-let mapLoaded = false;
+/* ================= NAV / ROUTING ================= */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  const target = document.getElementById('page-'+id);
+  if(target) target.classList.remove('hidden');
+  document.querySelectorAll('.navlink').forEach(n=>n.classList.toggle('active', n.dataset.page===id));
+  document.getElementById('mobileNav').classList.add('hidden');
+  document.getElementById('notifPanel').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id==='search') applyFilters();
+  toggleCompareTray();
+}
+function toggleMobileNav(){ document.getElementById('mobileNav').classList.toggle('hidden'); }
+function toggleNotif(){ document.getElementById('notifPanel').classList.toggle('hidden'); }
 
-// ── TOAST ──
-function showToast(msg, type='') {
+function setLang(lang){
+  state.lang = lang;
+  document.getElementById('lang-en').classList.toggle('active', lang==='en');
+  document.getElementById('lang-hi').classList.toggle('active', lang==='hi');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent = lang==='hi' ? (el.dataset.hi || el.dataset.en) : el.dataset.en;
+  });
+}
+
+function toast(msg){
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type ? ' '+type : '');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 2800);
+  t.textContent = '✓ ' + msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-// ── OVERLAY ──
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function overlayClose(e, id) { if(e.target.id===id) document.getElementById(id).classList.remove('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-// ── CHIPS ──
-function filterByType(el, type) {
-  document.querySelectorAll('#typeChips .chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
-  const filtered = allHomes.filter(h => h.type.toLowerCase().includes(type.toLowerCase()) || h.feats.some(f => f.toLowerCase().includes(type.toLowerCase())));
-  if(filtered.length > 0) {
-    showResults(filtered, 'Type: '+type);
-    window.scrollTo({top: document.getElementById('searchResults').offsetTop - 60, behavior:'smooth'});
-  } else {
-    showToast('Showing all homes for: '+type);
-  }
+/* ================= ICON HELPER ================= */
+function facilityIcons(l){
+  return `<svg class="icon" style="width:14px;height:14px"><use href="#ic-wifi"/></svg>`;
 }
 
-function selOne(el, groupId) {
-  document.querySelectorAll('#'+groupId+' .m-chip').forEach(c => c.classList.remove('sel'));
-  el.classList.add('sel');
+/* ================= LISTING CARD RENDER ================= */
+function listingCard(l){
+  const fav = state.favorites.has(l.id);
+  return `
+  <div class="listing-card" onclick="openProperty(${l.id})">
+    <div class="listing-photo">
+      <div class="badge-top">
+        ${l.verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+        ${l.newTag ? '<span class="badge badge-new">New</span>' : ''}
+      </div>
+      <button class="fav-btn ${fav?'active':''}" onclick="event.stopPropagation(); toggleFav(${l.id}, this)"><svg width="17" height="17" viewBox="0 0 24 24" stroke="#1B2A4A" stroke-width="1.8" fill="none"><use href="#ic-heart"/></svg></button>
+      <svg class="icon ph-icon"><use href="#ic-bed"/></svg>
+    </div>
+    <div class="listing-body">
+      <div class="listing-price">₹${l.price.toLocaleString('en-IN')} <span>/ month</span></div>
+      <div class="listing-title">${l.title}</div>
+      <div class="listing-loc"><svg class="icon" style="width:14px;height:14px"><use href="#ic-pin"/></svg>${l.loc}</div>
+      <div class="tag-row">
+        <span class="tag">${l.type}</span>
+        <span class="tag">${l.occ.charAt(0).toUpperCase()+l.occ.slice(1)}</span>
+        <span class="tag">${l.furnish==='semi'?'Semi-furnished':l.furnish.charAt(0).toUpperCase()+l.furnish.slice(1)}</span>
+      </div>
+    </div>
+    <div class="listing-foot">
+      <span class="small muted">${l.available? '🟢 Available now' : '🟠 Occupied'}</span>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); addToCompare(${l.id})">+ Compare</button>
+    </div>
+  </div>`;
 }
 
-// ── SEARCH ──
-function doSearch() {
-  const q = document.getElementById('mainSearch').value.trim();
-  const type = document.getElementById('propType').value;
-  const budget = document.getElementById('budgetSel').value;
-  if(!q && !type && !budget) { showToast('Please enter a city or area to search'); return; }
-  closeModal('filterModal');
-  let results = allHomes.filter(h => {
-    const matchQ = !q || h.loc.toLowerCase().includes(q.toLowerCase()) || h.name.toLowerCase().includes(q.toLowerCase());
-    const matchType = !type || h.type.toLowerCase().includes(type.toLowerCase().replace(/\s/g,''));
-    let matchBudget = true;
-    if(budget) {
-      const p = h.price;
-      if(budget.includes('5,000')) matchBudget = p < 5000;
-      else if(budget.includes('5k')) matchBudget = p >= 5000 && p <= 10000;
-      else if(budget.includes('10k')) matchBudget = p >= 10000 && p <= 20000;
-      else if(budget.includes('20k')) matchBudget = p >= 20000 && p <= 30000;
-      else if(budget.includes('30k')) matchBudget = p >= 30000;
-    }
-    return matchQ && matchType && matchBudget;
+function renderGrid(elId, list){
+  document.getElementById(elId).innerHTML = list.map(listingCard).join('') || '<p class="muted">No listings match your filters yet — try widening your search.</p>';
+}
+
+/* ================= HOME ================= */
+renderGrid('home-listings', LISTINGS.slice(0,3));
+
+/* ================= FAVORITES / COMPARE ================= */
+function toggleFav(id, btn){
+  if(state.favorites.has(id)){ state.favorites.delete(id); toast('Removed from favorites'); }
+  else{ state.favorites.add(id); toast('Saved to favorites'); }
+  if(btn) btn.classList.toggle('active');
+  renderTenantFavorites();
+}
+function addToCompare(id){
+  if(state.compare.size>=3 && !state.compare.has(id)){ toast('You can compare up to 3 properties'); return; }
+  state.compare.add(id);
+  toggleCompareTray();
+  toast('Added to compare');
+}
+function addToCompareCurrent(){ addToCompare(state.currentProperty); }
+function clearCompare(){ state.compare.clear(); toggleCompareTray(); }
+function toggleCompareTray(){
+  const tray = document.getElementById('compareTray');
+  if(!tray) return;
+  const onSearch = !document.getElementById('page-search').classList.contains('hidden');
+  if(state.compare.size>0 && onSearch){
+    tray.classList.remove('hidden');
+    document.getElementById('cmpItems').innerHTML = [...state.compare].map(id=>{
+      const l = LISTINGS.find(x=>x.id===id);
+      return `<span>${l.title}</span>`;
+    }).join('');
+  } else tray.classList.add('hidden');
+}
+function openCompare(){ toast('Comparing '+state.compare.size+' properties side-by-side'); }
+
+/* ================= SEARCH / FILTERS ================= */
+function toggleChip(el, group, value){
+  const isActive = el.classList.contains('active');
+  document.querySelectorAll(`.chip[data-filter]`).forEach(c=>{ if(c.parentElement===el.parentElement) c.classList.remove('active'); });
+  if(!isActive){ el.classList.add('active'); state.filters[group]=value; }
+  else state.filters[group]=null;
+  applyFilters();
+}
+function quickSearch(term){
+  showPage('search');
+  document.getElementById('s-loc').value='';
+  setTimeout(()=>applyFilters(), 50);
+  toast('Showing results for "'+term+'"');
+}
+function resetFilters(){
+  document.getElementById('s-loc').value='';
+  document.getElementById('s-type').value='';
+  document.getElementById('s-sort').value='relevance';
+  document.getElementById('s-budget').value=60000;
+  document.getElementById('budgetOut').textContent='₹60,000';
+  document.getElementById('f-verified').checked=false;
+  document.getElementById('f-available').checked=false;
+  document.getElementById('f-pets').checked=false;
+  document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));
+  state.filters={occupancy:null, furnish:null};
+  applyFilters();
+}
+function applyFilters(){
+  const loc = (document.getElementById('s-loc')?.value||'').toLowerCase();
+  const type = document.getElementById('s-type')?.value||'';
+  const sort = document.getElementById('s-sort')?.value||'relevance';
+  const budget = Number(document.getElementById('s-budget')?.value||60000);
+  const verifiedOnly = document.getElementById('f-verified')?.checked;
+  const availableOnly = document.getElementById('f-available')?.checked;
+
+  let list = LISTINGS.filter(l=>{
+    if(loc && !l.loc.toLowerCase().includes(loc) && !l.title.toLowerCase().includes(loc)) return false;
+    if(type && l.type!==type) return false;
+    if(l.price>budget) return false;
+    if(verifiedOnly && !l.verified) return false;
+    if(availableOnly && !l.available) return false;
+    if(state.filters.occupancy && l.occ!==state.filters.occupancy) return false;
+    if(state.filters.furnish && l.furnish!==state.filters.furnish) return false;
+    return true;
   });
-  if(results.length === 0) {
-    showToast('No homes found. Try a different search.','error');
-    clearResults();
-    return;
-  }
-  showResults(results, q || type || 'Search');
-  window.scrollTo({top: document.getElementById('searchResults').offsetTop - 60, behavior:'smooth'});
+  if(sort==='low') list.sort((a,b)=>a.price-b.price);
+  if(sort==='high') list.sort((a,b)=>b.price-a.price);
+  if(sort==='new') list.sort((a,b)=>b.newTag-a.newTag);
+
+  renderGrid('search-listings', list);
+  const countEl = document.getElementById('search-count');
+  if(countEl) countEl.textContent = `— ${list.length} results`;
+  renderGrid('recent-listings', LISTINGS.filter(l=>state.recentlyViewed.includes(l.id)).slice(0,4));
 }
 
-function showResults(results, label) {
-  const sec = document.getElementById('searchResults');
-  const list = document.getElementById('resultsList');
-  const count = document.getElementById('resultsCount');
-  sec.style.display = 'block';
-  count.textContent = results.length + ' home' + (results.length!==1?'s':'') + ' found' + (label?' for "'+label+'"':'');
-  list.innerHTML = results.map(h => {
-    const id = Object.keys(homes).find(k => homes[k]===h);
-    return `<div class="vcard" onclick="openDetail('${id}')">
-      <div class="vcard-img ${h.bg}">${h.emoji}</div>
-      <div style="flex:1;min-width:0">
-        <div class="vcard-type">${h.type}</div>
-        <div class="vcard-name">${h.name}</div>
-        <div class="vcard-loc">📍 ${h.loc}</div>
-        <div class="vcard-tags">${h.feats.slice(0,3).map(f=>'<span class="vtag">'+f+'</span>').join('')}</div>
-      </div>
-      <div class="vcard-right">
-        <div class="vcard-rating">★ ${h.rating}</div>
-        <div class="vcard-price">₹${h.price.toLocaleString('en-IN')}</div>
-        <div class="vcard-mo">/month</div>
-        <button class="vcard-cta" onclick="event.stopPropagation();openDetail('${id}')">Contact</button>
-      </div>
-    </div>`;
-  }).join('');
-}
+/* ================= PROPERTY DETAILS ================= */
+function openProperty(id){
+  const l = LISTINGS.find(x=>x.id===id);
+  if(!l) return;
+  state.currentProperty = id;
+  if(!state.recentlyViewed.includes(id)) state.recentlyViewed.unshift(id);
+  state.recentlyViewed = state.recentlyViewed.slice(0,6);
 
-function clearResults() {
-  document.getElementById('searchResults').style.display = 'none';
-  document.getElementById('resultsList').innerHTML = '';
-}
+  document.getElementById('pd-title').textContent = l.title;
+  document.getElementById('pd-location').textContent = l.loc;
+  document.getElementById('pd-price').innerHTML = `₹${l.price.toLocaleString('en-IN')} <span>/ month · ₹${l.deposit.toLocaleString('en-IN')} deposit</span>`;
+  document.getElementById('pd-desc').textContent = l.desc;
+  document.getElementById('pd-verifiedbadge').style.display = l.verified ? 'inline-block':'none';
+  document.getElementById('pd-breadcrumb').textContent = `Home / Search / ${l.title}`;
 
-function applyFilter() {
-  const city = document.getElementById('filterCity').value.trim();
-  const type = document.getElementById('filterType').value;
-  const minR = parseInt(document.getElementById('filterMin').value)||0;
-  const maxR = parseInt(document.getElementById('filterMax').value)||Infinity;
-  let results = allHomes.filter(h => {
-    const matchCity = !city || h.loc.toLowerCase().includes(city.toLowerCase());
-    const matchType = !type || h.type.toLowerCase().includes(type.toLowerCase().replace(/\s/g,''));
-    const matchBudget = h.price >= minR && h.price <= maxR;
-    return matchCity && matchType && matchBudget;
+  const favBtn = document.getElementById('favBtn');
+  favBtn.innerHTML = state.favorites.has(id) ? '★ Saved to favorites' : '☆ Save to favorites';
+
+  renderGrid('similar-listings', LISTINGS.filter(x=>x.id!==id && x.type===l.type).slice(0,3));
+  showPage('property');
+}
+function toggleFavProperty(){
+  toggleFav(state.currentProperty);
+  document.getElementById('favBtn').innerHTML = state.favorites.has(state.currentProperty) ? '★ Saved to favorites' : '☆ Save to favorites';
+}
+function applyToProperty(){
+  const btn = document.getElementById('applyBtn');
+  btn.textContent = '✓ Applied — awaiting landlord';
+  btn.disabled = true;
+  toast('Application sent directly to landlord');
+}
+function reportListing(){ toast('Thanks — our fraud & abuse team will review this listing'); }
+function openChat(){ toast('Opening chat with landlord...'); }
+function pdTab(btn, tab){
+  document.querySelectorAll('#page-property .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['overview','facilities','landlord','reviews'].forEach(t=>{
+    document.getElementById('pdtab-'+t).classList.toggle('hidden', t!==tab);
   });
-  closeModal('filterModal');
-  if(results.length===0) { showToast('No results with those filters. Try broadening your search.','error'); return; }
-  showResults(results, 'Filtered');
-  window.scrollTo({top:document.getElementById('searchResults').offsetTop-60,behavior:'smooth'});
 }
 
-// ── FAVOURITES ──
-function favCard(e, btn) {
-  e.stopPropagation();
-  const saved = btn.textContent === '🤍';
-  btn.textContent = saved ? '❤️' : '🤍';
-  showToast(saved ? 'Saved to favourites ❤️' : 'Removed from favourites', saved?'success':'');
+/* ================= AUTH ================= */
+function authNext(){
+  document.getElementById('authStep1').classList.add('hidden');
+  document.getElementById('authStep2').classList.remove('hidden');
+  document.getElementById('authTitle').textContent = 'One quick step — who are you?';
+}
+let selectedRole=null;
+function selectRole(el, role){
+  document.querySelectorAll('.role-card').forEach(r=>r.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedRole = role;
+}
+function finishAuth(){
+  if(!selectedRole){ toast('Please choose whether you are a landlord or a seeker'); return; }
+  toast('Welcome to Homesathi!');
+  showPage(selectedRole==='landlord' ? 'landlord-dashboard' : 'tenant-dashboard');
+  document.getElementById('authStep1').classList.remove('hidden');
+  document.getElementById('authStep2').classList.add('hidden');
+  document.getElementById('authTitle').textContent = 'Welcome to Homesathi';
 }
 
-// ── DETAIL ──
-function openDetail(id) {
-  const h = homes[id]; if(!h) return;
-  document.getElementById('detailContent').innerHTML = `
-    <div class="modal-handle"></div>
-    <div class="det-img ${h.bg}">${h.emoji}</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <span style="font-size:10px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.4px">${h.type} · Verified ✓</span>
-      <span style="font-size:11px;color:#F59E0B;font-weight:700">★ ${h.rating}</span>
-    </div>
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:var(--dark);margin-bottom:3px">${h.name}</h2>
-    <p style="color:var(--muted);font-size:12px;margin-bottom:11px">📍 ${h.loc}</p>
-    <div class="det-price-box">
-      <div><div class="det-price">₹${h.price.toLocaleString('en-IN')}</div><div class="det-mo">/month</div></div>
-      <div class="det-dep">Deposit: ₹${h.deposit.toLocaleString('en-IN')}</div>
-    </div>
-    <p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:13px">${h.desc}</p>
-    <div class="det-feats">${h.feats.map(f=>`<span class="det-feat">${f}</span>`).join('')}</div>
-    <div class="owner-box">
-      <div class="owner-av">👤</div>
-      <div>
-        <div class="owner-name">${h.owner}</div>
-        <div class="owner-badge">${h.badge}</div>
-      </div>
-      <div style="margin-left:auto;font-size:11px;background:var(--success-soft);color:var(--success);padding:4px 8px;border-radius:6px;font-weight:600">Active today</div>
-    </div>
-    <div class="ctact-row">
-      <button class="ctact-btn ctact-call" onclick="callOwner('${h.owner}')">📞 Call Owner</button>
-      <button class="ctact-btn ctact-chat" onclick="chatOwner('${h.owner}')">💬 Chat</button>
-    </div>
-    <button style="width:100%;background:var(--primary);color:white;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'" onclick="bookVisit('${h.owner}')">
-      🏠 Book a Site Visit
-    </button>`;
-  openModal('detailModal');
+/* ================= DASHBOARD TABS ================= */
+function dashTab(btn, tabId){
+  const nav = btn.closest('.dash-nav');
+  nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const container = nav.nextElementSibling;
+  container.querySelectorAll(':scope > div').forEach(d=>d.classList.add('hidden'));
+  document.getElementById(tabId).classList.remove('hidden');
+}
+function respondApplicant(btn, status){
+  const row = btn.closest('.app-row');
+  row.querySelectorAll('.btn').forEach(b=>b.remove());
+  const pill = document.createElement('span');
+  pill.className = 'status-pill status-'+status;
+  pill.textContent = status==='accepted' ? 'Accepted' : 'Rejected';
+  row.appendChild(pill);
+  toast('Applicant '+status);
+}
+function renderTenantFavorites(){
+  const list = LISTINGS.filter(l=>state.favorites.has(l.id));
+  const a = document.getElementById('tenant-favorites');
+  if(a) a.innerHTML = list.map(listingCard).join('') || '<p class="muted">No favorites saved yet.</p>';
+}
+function submitListing(){ toast('Listing published — visible in search once verified'); showPage('landlord-dashboard'); }
+
+/* ================= PAYMENTS / AGREEMENT ================= */
+function doPayment(){ toast('Payment successful ✓ Generating agreement...'); setTimeout(()=>showPage('agreement'), 900); }
+
+/* ================= REVIEWS / REFUND CALC ================= */
+function pickStar(n){
+  document.querySelectorAll('#starPicker svg').forEach(s=>{
+    s.style.color = Number(s.dataset.star)<=n ? 'var(--marigold-2)' : 'var(--line)';
+  });
+}
+function calcRefund(){
+  const amount = Number(document.getElementById('rc-amount').value)||0;
+  const days = Number(document.getElementById('rc-days').value);
+  document.getElementById('rc-daysOut').textContent = days+' days';
+  const perDay = amount/30;
+  const used = Math.round(perDay*days);
+  const refund = amount-used;
+  document.getElementById('rc-paid').textContent = '₹'+amount.toLocaleString('en-IN');
+  document.getElementById('rc-used').textContent = '₹'+used.toLocaleString('en-IN');
+  document.getElementById('rc-refund').textContent = '₹'+refund.toLocaleString('en-IN');
 }
 
-function callOwner(name) { showToast('Calling '+name+'...','success'); }
-function chatOwner(name) { showToast('Chat opened with '+name,'success'); closeModal('detailModal'); }
-function bookVisit(name) { showToast('Site visit request sent to '+name+' ✅','success'); closeModal('detailModal'); }
-
-// ── AUTH ──
-function sendOTP() {
-  const num = document.getElementById('mobileNum').value;
-  if(num.length !== 10) { showToast('Please enter a valid 10-digit number','error'); return; }
-  userPhone = num;
-  mockOTP = Math.floor(1000+Math.random()*9000).toString();
-  console.log('Demo OTP:', mockOTP);
-  document.getElementById('otpSubText').textContent = 'OTP sent to +91 '+num+'. (Demo: check console)';
-  closeModal('authModal');
-  openModal('otpModal');
-  showToast('OTP sent to +91 '+num);
+/* ================= COMPLAINTS ================= */
+function complaintCard(c){
+  return `<div class="complaint-item">
+    <div class="flex between"><b style="font-size:14px;">${c.cat}</b><span class="status-pill status-${c.status}">${c.status}</span></div>
+    <p class="small muted mt8">${c.desc}</p>
+    <div class="small muted mt8">Raised on ${c.date}</div>
+  </div>`;
 }
-
-function verifyOTP() {
-  const entered = document.getElementById('otpInput').value;
-  if(entered.length !== 4) { showToast('Enter a 4-digit OTP','error'); return; }
-  if(entered === mockOTP || entered === '1234') {
-    userLoggedIn = true;
-    closeModal('otpModal');
-    showToast('Logged in successfully! Welcome ✅','success');
-    document.querySelector('.login-btn').textContent = 'Profile';
-  } else {
-    showToast('Incorrect OTP. Try again.','error');
-    document.getElementById('otpInput').value = '';
-  }
+function renderComplaints(){
+  const html = state.complaints.map(complaintCard).join('');
+  ['complaint-list','t-complaints','l-complaints'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = html || '<p class="muted">No complaints raised yet.</p>';
+  });
 }
-
-function resendOTP() {
-  mockOTP = Math.floor(1000+Math.random()*9000).toString();
-  console.log('New OTP:', mockOTP);
-  showToast('New OTP sent to +91 '+userPhone);
+function submitComplaint(){
+  const cat = document.getElementById('cx-cat').value;
+  const emergency = document.getElementById('cx-emergency').checked;
+  state.complaints.unshift({id:Date.now(), cat, desc:"Submitted via complaint form.", status:'open', date:'17 Jul 2026'});
+  renderComplaints();
+  toast(emergency ? 'Emergency reported — our team has been alerted' : 'Complaint submitted — we will respond within 24 hours');
 }
+renderComplaints();
 
-function googleLogin() {
-  closeModal('authModal');
-  showToast('Signing in with Google...','');
-  setTimeout(() => {
-    userLoggedIn = true;
-    showToast('Google login successful! Welcome ✅','success');
-    document.querySelector('.login-btn').textContent = 'Profile';
-  }, 1500);
-}
+/* ================= FAQ ================= */
+const FAQS = [
+  {q:"Is there any brokerage fee on Homesathi?", a:"No. Homesathi does not charge brokerage to tenants or landlords. Listing and applying are free; we only facilitate secure payments for token amount, deposit and rent."},
+  {q:"What does a 'Verified' badge mean?", a:"Our verification team physically visits the property, checks ownership documents and confirms the details match the listing before granting the verified badge."},
+  {q:"How is my refund calculated if I leave early?", a:"Refunds are pro-rata, based on the number of days you actually stayed in the current billing cycle, minus any non-refundable charges disclosed at booking."},
+  {q:"Can I chat with a landlord before applying?", a:"You can message a landlord directly from a property page once you're registered, to ask questions before you apply."},
+  {q:"How do I get the rent agreement?", a:"Once your application is accepted and you complete the token/deposit payment, a rent agreement PDF is generated automatically for your tenancy period."},
+  {q:"What if I suspect a fake listing?", a:"Use the 'Report this listing' button on any property page, or raise a complaint from your dashboard. Our fraud prevention team reviews every report."},
+];
+document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">${f.q}<svg class="icon" style="width:16px;height:16px; transition:.2s;"><use href="#ic-x"/></svg></div>
+    <div class="faq-a">${f.a}</div>
+  </div>`).join('');
 
-// ── LOCATION ──
-function getLocation() {
-  const btn = document.getElementById('locBtn');
-  const status = document.getElementById('locStatus');
-  btn.textContent = '📍 Getting location...';
-  btn.style.opacity = '.7';
-  if(!navigator.geolocation) {
-    showToast('Geolocation not supported by your browser','error');
-    btn.textContent = '📍 Use my current location';
-    btn.style.opacity = '1';
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    pos => {
-      userLat = pos.coords.latitude;
-      userLng = pos.coords.longitude;
-      btn.textContent = '✅ Location detected';
-      btn.style.background = 'var(--success-soft)';
-      status.style.display = 'block';
-      status.textContent = `📍 Lat ${userLat.toFixed(4)}, Lng ${userLng.toFixed(4)} — searching nearby homes...`;
-      document.getElementById('locStatus').style.display = 'block';
-      reverseGeocode(userLat, userLng);
-      showToast('Location detected! Finding nearby homes','success');
-    },
-    err => {
-      let msg = 'Location access denied. Please enable in browser settings.';
-      if(err.code === 1) msg = 'Location access denied. Enable in browser settings.';
-      else if(err.code === 2) msg = 'Location unavailable. Check your connection.';
-      else if(err.code === 3) msg = 'Location timed out. Try again.';
-      showToast(msg,'error');
-      btn.textContent = '📍 Use my current location';
-      btn.style.opacity = '1';
-    },
-    {enableHighAccuracy:true, timeout:8000, maximumAge:0}
-  );
-}
-
-function reverseGeocode(lat, lng) {
-  fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
-    .then(r => r.json())
-    .then(data => {
-      const city = data.address.city || data.address.town || data.address.state_district || '';
-      const area = data.address.suburb || data.address.neighbourhood || '';
-      const field = document.getElementById('mainSearch');
-      field.value = (area ? area+', ' : '') + city;
-      document.getElementById('locStatus').textContent = `📍 ${data.display_name.split(',').slice(0,3).join(',').trim()}`;
-    })
-    .catch(() => {
-      document.getElementById('mainSearch').value = `Near (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
-    });
-}
-
-// ── MAP ──
-function loadMap() {
-  const container = document.getElementById('mapContainer');
-  const iframe = document.getElementById('mapEmbed');
-  const placeholder = container.querySelector('.map-placeholder-content');
-  let q = 'rental+homes+Delhi+India';
-  if(userLat && userLng) {
-    q = `rental+homes+near+${userLat},${userLng}`;
-    iframe.src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
-  } else {
-    iframe.src = `https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3yEo&q=rental+homes+in+Delhi+India`;
-    iframe.src = `https://maps.google.com/maps?q=rental+homes+Delhi+India&z=12&output=embed`;
-  }
-  if(placeholder) placeholder.style.display = 'none';
-  iframe.style.display = 'block';
-  container.style.cursor = 'default';
-  container.onclick = null;
-  mapLoaded = true;
-  showToast('Map loaded — showing rental areas','success');
-}
-
-function filterMap(type) {
-  const labels = {office:'offices near me',metro:'metro stations Delhi',school:'schools near me',hospital:'hospitals near me',market:'markets near me'};
-  if(!mapLoaded) { loadMap(); return; }
-  showToast('Showing '+labels[type]+' on map');
-}
-
-// ── CALCULATOR ──
-function calcTotal() {
-  const r = Math.max(0, parseInt(document.getElementById('cRent').value)||0);
-  const e = Math.max(0, parseInt(document.getElementById('cElec').value)||0);
-  const w = Math.max(0, parseInt(document.getElementById('cWater').value)||0);
-  const t = Math.max(0, parseInt(document.getElementById('cTravel').value)||0);
-  const total = r+e+w+t;
-  document.getElementById('calcResult').textContent = '₹'+total.toLocaleString('en-IN');
-}
-
-function shareCalc() {
-  const result = document.getElementById('calcResult').textContent;
-  const r = document.getElementById('cRent').value;
-  const text = `HomeSathi Rent Calculation\nRent: ₹${parseInt(r).toLocaleString('en-IN')}\nTotal monthly cost: ${result}\n\nFind verified homes at HomeSathi!`;
-  if(navigator.share) {
-    navigator.share({title:'HomeSathi Calculation',text}).catch(()=>{});
-  } else if(navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(()=>showToast('Calculation copied to clipboard 📋','success'));
-  } else {
-    showToast('Calculation: Total monthly cost = '+result,'success');
-  }
-}
-
-// ── AI ──
-function askAI() {
-  const city = document.getElementById('aiCity').value || 'your city';
-  const salary = document.getElementById('aiSalary').value;
-  const members = document.getElementById('aiMembers').value;
-  const budget = document.querySelector('#budgetChips .m-chip.sel')?.textContent || '';
-  if(!city.trim() || city==='your city') { showToast('Please enter the city you are moving to','error'); return; }
-  closeModal('aiModal');
-  showToast('AI finding best homes in '+city+'...');
-  setTimeout(() => {
-    let results = allHomes.filter(h => h.loc.toLowerCase().includes(city.split(' ')[0].toLowerCase()));
-    if(results.length===0) results = allHomes;
-    showResults(results, 'AI matched in '+city);
-    window.scrollTo({top:document.getElementById('searchResults').offsetTop-60,behavior:'smooth'});
-    showToast('AI found '+results.length+' homes matching your profile!','success');
-  }, 1800);
-}
-
-// ── SERVICES ──
-function showService(name) {
-  showToast('Connecting to '+name+' partners...');
-  setTimeout(()=>showToast(name+' — 12 providers found near you ✅','success'), 1500);
-}
-
-// ── OWNER ──
-function submitProperty() {
-  const name = document.getElementById('oName').value.trim();
-  const phone = document.getElementById('oPhone').value.trim();
-  const addr = document.getElementById('oAddress').value.trim();
-  if(!name||!phone||!addr) { showToast('Please fill all required fields','error'); return; }
-  if(phone.replace(/\D/g,'').length<10) { showToast('Enter a valid mobile number','error'); return; }
-  closeModal('ownerModal');
-  showToast('Property submitted! Verification takes 24 hours ✅','success');
-}
-
-// ── NAV ──
-function navTo(el, page) {
-  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
-  el.classList.add('active');
-  const actions = {
-    home: ()=>window.scrollTo({top:0,behavior:'smooth'}),
-    search: ()=>openModal('filterModal'),
-    saved: ()=>showToast(savedHomes.size>0?savedHomes.size+' saved homes':'No saved homes yet. Tap ♡ on any listing.'),
-    chat: ()=>showToast('No active chats yet. Contact an owner to start chatting.')
-  };
-  if(actions[page]) actions[page]();
-}
-
-// init calc
-calcTotal();
+/* ================= INIT ================= */
+applyFilters();
+document.addEventListener('click', (e)=>{
+  const notif = document.getElementById('notifPanel');
+  if(notif && !notif.classList.contains('hidden') && !e.target.closest('.notif-wrap')) notif.classList.add('hidden');
+});
 </script>
 </body>
 </html>
