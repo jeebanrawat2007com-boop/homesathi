@@ -357,6 +357,10 @@ td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle
 .pill-lang{}
 ::selection{background:var(--marigold); color:var(--indigo);}
 :focus-visible{outline:2.5px solid var(--teal); outline-offset:2px;}
+.auth-msg{margin-top:14px; font-size:14px; font-weight:600; text-align:center;}
+.auth-msg.ok{color:var(--teal);} .auth-msg.err{color:var(--brick-2);}
+.pw{display:flex; gap:6px;} .pw input{flex:1; min-width:0;}
+.pw button{border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--indigo); padding:0 12px; font-weight:700;}
 </style>
 </head>
 <body>
@@ -423,7 +427,7 @@ td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle
           <div class="notif-row"><b>Complaint update</b><div>Water leakage issue marked as resolved.</div><div class="t">2 days ago</div></div>
         </div>
       </div>
-      <button class="btn btn-dark btn-sm" onclick="showPage('auth')" data-en="Login / Register" data-hi="लॉगिन / रजिस्टर">Login / Register</button>
+      <button id="navAuth" class="btn btn-dark btn-sm" onclick="showPage('auth')" data-en="Login / Register" data-hi="लॉगिन / रजिस्टर">Login / Register</button>
       <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
         <svg class="icon"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -755,30 +759,16 @@ td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle
 <!-- ============ AUTH ============ -->
 <main class="page hidden" id="page-auth">
   <div class="auth-wrap">
-    <div class="center">
-      <div class="stamp" style="width:56px;height:56px; margin:0 auto;"><svg viewBox="0 0 60 60"><circle class="ring-circle" cx="30" cy="30" r="27"/><path class="check" d="M20 31l7 7 14-16"/></svg></div>
-      <h2 class="mt16" style="font-size:24px;" id="authTitle">Welcome to Homesathi</h2>
-      <p class="muted small mt8">Register with your mobile number and Gmail ID — takes under a minute.</p>
-    </div>
-    <div class="card pad mt24" id="authStep1">
-      <div class="field"><label>Mobile number</label><input type="tel" placeholder="+91 98xxxxxxxx"></div>
-      <div class="field mt16"><label>Gmail ID</label><input type="email" placeholder="you@gmail.com"></div>
-      <button class="btn btn-primary btn-block mt24" onclick="authNext()">Send OTP & continue</button>
-      <p class="small muted center mt16">By continuing, you agree to Homesathi's Terms and Privacy Policy.</p>
-    </div>
-    <div class="card pad mt24 hidden" id="authStep2">
-      <h4 style="font-size:15px;">I am looking to...</h4>
-      <div class="flex gap12 mt16" style="flex-direction:column;">
-        <div class="role-card" onclick="selectRole(this,'tenant')">
-          <svg class="icon" style="width:24px;height:24px;color:var(--teal)"><use href="#ic-user"/></svg>
-          <div><b>Find a room / PG / flat</b><div class="small muted mt8">I'm a house, room or PG seeker looking to rent.</div></div>
-        </div>
-        <div class="role-card" onclick="selectRole(this,'landlord')">
-          <svg class="icon" style="width:24px;height:24px;color:var(--teal)"><use href="#ic-pin"/></svg>
-          <div><b>List my property</b><div class="small muted mt8">I'm a landlord who wants to rent out a property.</div></div>
-        </div>
-      </div>
-      <button class="btn btn-primary btn-block mt24" onclick="finishAuth()">Continue</button>
+    <h2 class="center" id="authTitle" style="font-size:24px;">Log in to Homesathi</h2>
+    <div class="auth-msg" id="authMsg" role="alert"></div>
+    <div class="card pad mt16">
+      <form id="f-login" data-view="login" novalidate><div class="field mt16"><label for="li-email">Email address</label><input id="li-email" type="email" autocomplete="email" required></div><div class="field mt16"><label for="li-pass">Password</label><div class="pw"><input id="li-pass" type="password" autocomplete="current-password" required><button type="button">Show</button></div></div><button type="submit" class="btn btn-primary btn-block mt24">Log in</button><button type="button" class="btn btn-ghost btn-block mt8" data-go="forgot">Forgot password?</button><button type="button" class="btn btn-ghost btn-block mt8" data-go="register">New user? Create account</button></form>
+      <form id="f-register" data-view="register" class="hidden" novalidate><div class="field mt16"><label for="rg-name">Full name</label><input id="rg-name" type="text" autocomplete="name" required></div><div class="field mt16"><label for="rg-email">Email address</label><input id="rg-email" type="email" autocomplete="email" required></div><div class="field mt16"><label for="rg-pass">Password (8+ characters)</label><div class="pw"><input id="rg-pass" type="password" autocomplete="new-password" required><button type="button">Show</button></div></div><div class="field mt16"><label for="rg-pass2">Confirm password</label><div class="pw"><input id="rg-pass2" type="password" autocomplete="new-password" required><button type="button">Show</button></div></div>
+        <div class="pill-select mt16"><label><input type="radio" name="rg-role" value="tenant"><span>Tenant</span></label><label><input type="radio" name="rg-role" value="landlord"><span>Landlord</span></label></div><button type="submit" class="btn btn-primary btn-block mt24">Create account</button><button type="button" class="btn btn-ghost btn-block mt8" data-go="login">Back to login</button></form>
+      <form id="f-forgot" data-view="forgot" class="hidden" novalidate><div class="field mt16"><label for="fg-email">Email address</label><input id="fg-email" type="email" autocomplete="email" required></div><button type="submit" class="btn btn-primary btn-block mt24">Send reset link</button><button type="button" class="btn btn-ghost btn-block mt8" data-go="login">Back to login</button></form>
+      <form id="f-newpass" data-view="newpass" class="hidden" novalidate><div class="field mt16"><label for="np-pass">New password</label><div class="pw"><input id="np-pass" type="password" autocomplete="new-password" required><button type="button">Show</button></div></div><div class="field mt16"><label for="np-pass2">Confirm new password</label><div class="pw"><input id="np-pass2" type="password" autocomplete="new-password" required><button type="button">Show</button></div></div><button type="submit" class="btn btn-primary btn-block mt24">Update password</button></form>
+      <form id="f-profile" data-view="profile" class="hidden" novalidate><p class="small muted" id="pf-info"></p><div class="field mt16"><label for="pf-name">Full name</label><input id="pf-name" type="text" autocomplete="name" required></div><div class="field mt16"><label for="pf-phone">Phone (optional)</label><input id="pf-phone" type="tel" autocomplete="tel" maxlength="20"></div><button type="submit" class="btn btn-primary btn-block mt24">Save profile</button>
+        <button type="button" class="btn btn-outline btn-block mt8" id="pf-dash">Go to my dashboard</button><button type="button" class="btn btn-danger btn-block mt8" id="pf-logout">Log out</button></form>
     </div>
   </div>
 </main>
@@ -788,10 +778,11 @@ td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle
   <div class="page-header">
     <div class="container">
       <div class="breadcrumb">Home / Tenant Dashboard</div>
-      <h2 style="font-size:26px;">Welcome back, Ritika 👋</h2>
+      <h2 style="font-size:26px;" id="t-name">Welcome</h2>
     </div>
   </div>
   <div class="container dash-layout" style="padding:28px 24px 60px;">
+    <p class="small muted" style="grid-column:1/-1;">The figures, applications and payments below are sample data. Your account and profile are real.</p>
     <nav class="dash-nav card pad">
       <button class="active" onclick="dashTab(this,'t-overview')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-doc"/></svg> Overview</button>
       <button onclick="dashTab(this,'t-applications')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-check"/></svg> My Applications</button>
@@ -885,12 +876,13 @@ td{padding:12px 8px; border-bottom:1px dashed var(--line); vertical-align:middle
     <div class="container">
       <div class="breadcrumb">Home / Landlord Dashboard</div>
       <div class="flex between wrap gap12">
-        <h2 style="font-size:26px;">Manoj's Dashboard</h2>
+        <h2 style="font-size:26px;" id="l-name">Dashboard</h2>
         <button class="btn btn-primary btn-sm" onclick="showPage('add-property')">+ Add new property</button>
       </div>
     </div>
   </div>
   <div class="container dash-layout" style="padding:28px 24px 60px;">
+    <p class="small muted" style="grid-column:1/-1;">The figures, applications and payments below are sample data. Your account and profile are real.</p>
     <nav class="dash-nav card pad">
       <button class="active" onclick="dashTab(this,'l-overview')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-doc"/></svg> Overview</button>
       <button onclick="dashTab(this,'l-listings')"><svg class="icon" style="width:16px;height:16px;"><use href="#ic-pin"/></svg> My Listings</button>
@@ -1468,27 +1460,6 @@ function pdTab(btn, tab){
   });
 }
 
-/* ================= AUTH ================= */
-function authNext(){
-  document.getElementById('authStep1').classList.add('hidden');
-  document.getElementById('authStep2').classList.remove('hidden');
-  document.getElementById('authTitle').textContent = 'One quick step — who are you?';
-}
-let selectedRole=null;
-function selectRole(el, role){
-  document.querySelectorAll('.role-card').forEach(r=>r.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedRole = role;
-}
-function finishAuth(){
-  if(!selectedRole){ toast('Please choose whether you are a landlord or a seeker'); return; }
-  toast('Welcome to Homesathi!');
-  showPage(selectedRole==='landlord' ? 'landlord-dashboard' : 'tenant-dashboard');
-  document.getElementById('authStep1').classList.remove('hidden');
-  document.getElementById('authStep2').classList.add('hidden');
-  document.getElementById('authTitle').textContent = 'Welcome to Homesathi';
-}
-
 /* ================= DASHBOARD TABS ================= */
 function dashTab(btn, tabId){
   const nav = btn.closest('.dash-nav');
@@ -1581,5 +1552,7 @@ document.addEventListener('click', (e)=>{
   if(notif && !notif.classList.contains('hidden') && !e.target.closest('.notif-wrap')) notif.classList.add('hidden');
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
 </body>
 </html>
